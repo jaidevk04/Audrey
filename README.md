@@ -55,7 +55,7 @@ Gemini decides *what to do*. Deterministic code decides *whether it is allowed*.
 headset ──PCM──> server.py ──> live.py  (Gemini Live: push-to-talk, tool calls)
                                   │  typed draft
                                   ▼
-                 tools.py ──> gateway.py ──> plant.py  (mock MES · CMMS · ERP · EHS)
+                 tools.py ──> gateway.py ──> plant.py  (work orders · permits · stock · EHS)
                                   ▲                └──> ERPNext (optional, real)
                  config/policy.yaml
                  (risk tiers + CEL rules)
@@ -136,7 +136,7 @@ docker compose -p erpnext-demo -f pwd.yml up -d         # http://localhost:8080
 scripts/erp_reset.sh                                    # before a demo: fresh empty site, reseeded
 ```
 
-`ERP_SYNC=0` turns the link off and Audrey runs on her mock plant alone. Tests use an in-memory `FakeErp`, so they never touch a real ERPNext.
+Once the gateway commits an entry, the ERP link writes the matching ERPNext documents (Sales Order, Purchase Receipt, Warranty Claim, Quality Inspection and more), and changes people make in ERPNext flow back to the floor. `ERP_SYNC=0` turns the link off. Tests use an in-memory stand-in, so they never touch your ERPNext.
 
 ## Configuration
 
@@ -169,8 +169,8 @@ Six plant areas — `line-1` · `line-2` · `moulding` · `pump-house` · `tank`
 | `src/audrey/workflows.py` | Each workflow as a typed draft, the facts to look up, a read-back and the writes |
 | `src/audrey/live.py` | Gemini Live session: push-to-talk, tool calls, camera frames |
 | `src/audrey/agents.py` | Agent mode: worker, Audrey and approver agents |
-| `src/audrey/plant.py` | The mock systems of record (MES, CMMS, ERP, EHS) |
-| `src/audrey/erp/` | The ERPNext link: REST client, fake for tests, one module per demo step |
+| `src/audrey/plant.py` | Plant records: work orders, permits, stock, checks and EHS |
+| `src/audrey/erp/` | The ERPNext link: REST client, one module per demo step |
 | `src/audrey/web/` | The UI: vanilla JavaScript, vendored three.js, self-hosted fonts, no build step |
 | `config/` | `policy.yaml` (risk tiers, CEL rules), `plant.yaml` (seed data), `stories.yaml` (jobs and demo) |
 | `replay/` | Cached audio so recorded jobs play without a key |
