@@ -181,27 +181,6 @@ Six plant areas — `line-1` · `line-2` · `moulding` · `pump-house` · `tank`
 | `tests/` | Every story played through the real plant rules |
 | `docs/` | `ARCHITECTURE.md` and `DEMO-ANALYSIS.md` |
 
-## Built, and not built yet
-
-**Built**
-
-- Workflows for lockout, confined-space entry, goods receipt, line-side delivery, inspection rounds and warranty claims, plus spares, moving a production order, and a repeat-fault check.
-- Line 1 as a real station-by-station line: serials, checklists, "every step recorded" and "torque in range" rules.
-- Six plant areas, a seven-chapter demo, agent mode, camera, and a two-way ERPNext link.
-
-**Not built yet**
-
-- Melt-shop workflow.
-- The six domain agents on ADK (today one Live agent holds all tools).
-- Confidence-scaled read-back, approval by voice, an offline queue, and barcode camera.
-- The voice path is verified with typed turns; microphone audio, noise and Live mode on scenario pages are **not yet tested with a real microphone**.
-
-## Limitations
-
-- The plant is simulated: workers and approvers are agents or recorded lines, and the 3D twin moves on events, not sensors.
-- There is no operator authentication. Do not expose the server to the internet.
-- Audrey never writes to machine controls, and is not a safety system.
-
 ---
 
 <div align="center">
