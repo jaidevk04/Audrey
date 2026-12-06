@@ -1,0 +1,43 @@
+# Environment and secrets -- never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+secrets.*
+
+# Python
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Runtime state
+var/
+replay/live/
+*.db
+*.log
+
+# Archives and documents not part of the source
+*.zip
+*.tar
+*.tar.gz
+*.pdf
+
+# Assistant / editor / OS files
+.claude/
+CLAUDE.md
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

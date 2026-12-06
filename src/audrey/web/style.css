@@ -1,0 +1,289 @@
+/* Audrey design system. One set of tokens and components for every page; the colours come from the
+   theme on <html data-theme> (light or dark; the first visit follows the system).
+   Status words are the same everywhere: ok (done, approved) · warn (waiting, pending) · stop (refused,
+   unsafe) · wait (in progress, information) · revised (corrected). The 3D scenes read these tokens too. */
+
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("/static/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url("/static/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600 700; font-display: swap; src: url("/static/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("/static/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500 700; font-display: swap; src: url("/static/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
+/* ------------------------------------------------------------------ themes */
+:root {
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  --r-sm: 6px; --r: 10px; --r-lg: 14px;
+  --header-h: 60px;
+}
+/* Light: warm stone neutrals, one petrol-teal accent (the default) */
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2f0eb; --panel: #e8e5de; --card: #ffffff; --raised: #f8f7f3;
+  --ink: #16201f; --ink-2: #2e3b3a; --muted: #5a6664; --line: #dcd8cf; --line-strong: #bdb8ac;
+  --accent: #0c6b6e; --accent-ink: #ffffff;
+  --ok: #1f7a3a; --warn: #955a00; --stop: #b3261e; --wait: #1f5fa8; --revised: #6b30c9;
+  --shadow-sm: 0 1px 2px rgb(22 32 31 / .07); --shadow: 0 1px 2px rgb(22 32 31 / .05), 0 4px 14px rgb(22 32 31 / .07);
+  --scrim: rgb(22 32 31 / .88);
+  /* the 3D model: light housings, dark steel, floor pads, safety yellow, painted parts, hot and hand-operated parts */
+  --model: #dfe4e2; --model-dark: #4b5d60; --model-base: #faf9f5; --model-rail: #e5a50a; --model-pop: #12858a; --model-warm: #d9603a;
+}
+/* Dark: green-black graphite for dim control rooms and the 2 AM call */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1514; --panel: #161e1d; --card: #19211f; --raised: #1f2927;
+  --ink: #e9efec; --ink-2: #c6d0cc; --muted: #93a19c; --line: #2a3532; --line-strong: #3d4a46;
+  --accent: #5cc9c4; --accent-ink: #06201f;
+  --ok: #5fcf8a; --warn: #e8b04f; --stop: #f47c70; --wait: #7db4f0; --revised: #b79cf5;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .3); --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 6px 18px rgb(0 0 0 / .25);
+  --scrim: rgb(5 9 8 / .9);
+  --model: #a9b9b7; --model-dark: #46585a; --model-base: #1a2423; --model-rail: #e2a51c; --model-pop: #2fa7a6; --model-warm: #e0704a;
+}
+:root {
+  --hover: color-mix(in srgb, var(--ink) 6%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--card));
+  --focus: color-mix(in srgb, var(--accent) 70%, var(--ink));
+  /* decision statuses: the same colours as the status words */
+  --pending: var(--warn); --approved: var(--ok); --rejected: var(--stop);
+}
+
+/* ------------------------------------------------------------------ base */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--line-strong) transparent; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font); accent-color: var(--accent); font-feature-settings: "tnum" 0; }
+::selection { background: color-mix(in srgb, var(--accent) 26%, transparent); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+h1, h2, h3, h4 { text-wrap: balance; }
+.muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ic { width: 16px; height: 16px; flex: none; vertical-align: -3px; }
+[hidden] { display: none !important; }
+
+/* ------------------------------------------------------------------ header */
+/* One row on every width that fits it: the brand with the page's status line under it, the page links, then the
+   page tools (ERPNext link, theme). Narrower, the links show only their icon (the current page keeps its name);
+   on a phone the links become one row that scrolls sideways under the brand. */
+body > header { position: sticky; top: 0; z-index: 20; display: grid; align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand nav tools" "meta nav tools"; column-gap: var(--s5);
+  min-height: var(--header-h); padding: 8px var(--s5); background: color-mix(in srgb, var(--card) 94%, transparent);
+  border-bottom: 1px solid var(--line); backdrop-filter: saturate(1.4) blur(10px); }
+body > header h1 { grid-area: brand; align-self: end; margin: 0; font-size: 1.0625rem; line-height: 1.2; font-weight: 650; letter-spacing: -.01em; }
+.brand a { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; }
+.brand svg { width: 26px; height: 26px; flex: none; }
+body > header > .muted, body > header > #meta, body > header > #status { grid-area: meta; align-self: start; max-width: 34ch; padding-left: 35px;
+  font-size: .75rem; line-height: 1.4; font-variant-numeric: tabular-nums; min-width: 0; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body > header > #meta:empty { display: none; }
+body > header:not(:has(> #meta:not(:empty))) > h1 { grid-row: 1 / span 2; align-self: center; }
+body > header nav { grid-area: nav; justify-self: end; display: flex; gap: 2px; flex-wrap: nowrap; align-items: center; min-width: 0; }
+body > header nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 10px; border-radius: var(--r-sm);
+  color: var(--ink-2); font-size: .8125rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+body > header nav a { gap: 7px; } body > header nav a .ic { color: var(--muted); vertical-align: 0; }
+body > header .tools { grid-area: tools; display: flex; gap: 2px; align-items: center; padding-left: var(--s2); border-left: 1px solid var(--line); }
+body > header nav a[aria-current="page"] .ic { color: var(--accent); }
+body > header nav a:hover { background: var(--hover); color: var(--ink); }
+body > header nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+body > header nav button { margin-left: var(--s2); }
+body > header nav a .n { margin-left: 6px; min-width: 18px; padding: 0 5px; border-radius: 99px; font: 600 11px/18px var(--mono); text-align: center; color: var(--card); background: var(--warn); }
+body > header label { display: inline-flex; gap: 8px; align-items: center; font-size: .875rem; color: var(--ink-2); }
+button.theme { min-height: 36px; width: 36px; padding: 0; color: var(--ink-2); }
+/* not room for every name: icons, the current page keeps its name, the rest on hover (title) */
+@media (min-width: 721px) and (max-width: 1359px) {
+  body > header nav a:not([aria-current]) { font-size: 0; gap: 0; padding: 6px 9px; }
+  body > header nav a .n { font-size: 11px; }
+}
+@media (max-width: 720px) {
+  body > header { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand tools" "meta meta" "nav nav"; padding: 8px var(--s4) 0; }
+  body > header > #meta { padding-left: 35px; max-width: none; }
+  body > header nav { justify-self: stretch; margin: 4px calc(-1 * var(--s4)) 0; padding: 0 var(--s3) 6px; overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  body > header nav::-webkit-scrollbar { display: none; }
+  body > header .tools { border-left: 0; }
+}
+
+/* ------------------------------------------------------------------ layout */
+main { max-width: 1120px; margin: 0 auto; padding: var(--s5) var(--s5) var(--s6); display: grid; gap: var(--s4); }
+main.wide { max-width: 1320px; }
+@media (max-width: 600px) { main { padding: var(--s4) var(--s4) var(--s5); } }
+.cols { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.card, .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s4) var(--s5) var(--s5); min-width: 0; box-shadow: var(--shadow); }
+.card h2, .panel > h3 { margin: 0 0 var(--s3); font-size: 1rem; font-weight: 650; color: var(--ink); letter-spacing: -.005em; }
+.card h2 .hint, .panel > h3 .count { color: var(--muted); font-weight: 500; font-size: .8125rem; margin-left: 6px; font-variant-numeric: tabular-nums; }
+.card > p.muted { font-size: .8125rem; margin: var(--s3) 0 0; max-width: 65ch; }
+@media (max-width: 600px) { .card, .panel { padding: var(--s4); } }
+
+/* ------------------------------------------------------------------ controls
+   One button family: default (outlined), .primary (filled accent), .yes / .no (decide), .ghost (quiet).
+   Every button: 40px tall, an icon when it helps, a visible hover, press, focus and disabled state. */
+button, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px;
+  font: inherit; font-size: .875rem; font-weight: 550; line-height: 1.2; color: var(--ink); text-decoration: none; white-space: nowrap;
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--r); box-shadow: var(--shadow-sm); cursor: pointer;
+  transition: background-color .15s cubic-bezier(.2, .8, .2, 1), border-color .15s, color .15s, box-shadow .15s, transform .08s; }
+button svg, .btn svg { width: 16px; height: 16px; flex: none; }
+button:hover:not(:disabled), .btn:hover { background: color-mix(in srgb, var(--ink) 5%, var(--card)); border-color: color-mix(in srgb, var(--ink) 35%, var(--line-strong)); }
+button:active:not(:disabled), .btn:active { transform: translateY(1px); box-shadow: none; }
+button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+button.primary, .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+button.primary:hover:not(:disabled), .btn.primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); border-color: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+button.yes { background: var(--ok); border-color: var(--ok); color: var(--card); font-weight: 600; }
+button.no { background: var(--card); border-color: var(--stop); color: var(--stop); font-weight: 600; }
+button.yes:hover:not(:disabled) { background: color-mix(in srgb, var(--ok) 86%, var(--ink)); }
+button.no:hover:not(:disabled) { background: color-mix(in srgb, var(--stop) 9%, var(--card)); border-color: var(--stop); }
+button.ghost, .btn.ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--ink-2); }
+button.ghost:hover:not(:disabled) { background: var(--hover); border-color: transparent; }
+button[aria-pressed="false"].toggle { color: var(--muted); }
+
+select, input, textarea { font: inherit; font-size: .875rem; color: var(--ink); background-color: var(--card); border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+  min-height: 40px; padding: 8px 12px; transition: border-color .15s, box-shadow .15s; }
+select { -webkit-appearance: none; appearance: none; padding-right: 32px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 52%, calc(100% - 12px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+select:hover, input:hover, textarea:hover { border-color: var(--muted); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+input::placeholder, textarea::placeholder { color: var(--muted); }
+textarea { width: 100%; font-family: var(--mono); font-size: 13px; line-height: 1.5; }
+input[type="range"] { min-height: 0; padding: 0; border: 0; background: transparent; }
+.grow { flex: 1; min-width: 0; }
+.actions { display: flex; gap: var(--s2); margin-top: var(--s2); flex-wrap: wrap; align-items: center; }
+
+/* segmented choice (Replay | Live) */
+.seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
+.seg button { min-height: 34px; padding: 0 14px; border: 0; background: transparent; box-shadow: none; color: var(--ink-2); border-radius: 7px; }
+.seg button:hover:not(:disabled) { background: var(--hover); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); font-weight: 650; box-shadow: var(--shadow-sm); }
+
+#ptt { width: 100%; min-height: 96px; font-size: 1.25rem; font-weight: 600; border-radius: var(--r-lg); user-select: none; touch-action: none; }
+#ptt.down { background: var(--stop); border-color: var(--stop); color: var(--card); }
+
+/* ------------------------------------------------------------------ status: words with a dot, and chips */
+.st { display: inline-flex; align-items: center; gap: 6px; font-size: .8125rem; font-weight: 600; white-space: nowrap; color: var(--muted); }
+.st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); flex: none; }
+.st[data-tone="ok"] { color: var(--ok); } .st[data-tone="ok"]::before { background: var(--ok); }
+.st[data-tone="warn"] { color: var(--warn); } .st[data-tone="warn"]::before { background: var(--warn); }
+.st[data-tone="stop"] { color: var(--stop); } .st[data-tone="stop"]::before { background: var(--stop); }
+.st[data-tone="wait"] { color: var(--wait); } .st[data-tone="wait"]::before { background: var(--wait); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 99px; font-size: .75rem; font-weight: 600; white-space: nowrap;
+  color: var(--c, var(--muted)); background: color-mix(in srgb, var(--c, var(--muted)) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--c, var(--muted)) 28%, transparent); }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+[data-status="pending"] { --c: var(--warn); } [data-status="approved"] { --c: var(--ok); }
+[data-status="rejected"] { --c: var(--stop); } [data-status="revised"] { --c: var(--revised); } [data-status="upcoming"] { --c: var(--muted); }
+.pill { display: inline-block; font-size: .75rem; font-weight: 600; line-height: 1.5; padding: 0 8px; border-radius: 99px; white-space: nowrap; vertical-align: 1px;
+  color: var(--muted); background: color-mix(in srgb, currentColor 12%, transparent); border: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.pill.committed { color: var(--ok); } .pill.blocked, .pill.rejected, .pill.expired { color: var(--stop); }
+.pill.pending_approval { color: var(--warn); } .pill.read_back { color: var(--wait); }
+.pill.undone, .pill.superseded, .pill.cancelled, .pill.invalid { color: var(--muted); }
+
+/* ------------------------------------------------------------------ feeds and lists */
+.log { display: grid; max-height: 60vh; overflow: auto; overscroll-behavior: contain; margin: 0 calc(-1 * var(--s2)); padding: 0 var(--s2); }
+.log > .muted { padding: var(--s2) 0; }
+.row { position: relative; padding: var(--s2) 0 var(--s2) 20px; overflow-wrap: anywhere; border-top: 1px solid var(--line); --dot: var(--line-strong); }
+.row:first-child { border-top: 0; }
+.row::before { content: ""; position: absolute; left: 2px; top: calc(var(--s2) + 7px); width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+.row small { color: var(--muted); display: block; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.row small + div { margin-top: 2px; }
+.row > div + small { margin-top: var(--s1); }
+.row.worker { --dot: var(--wait); } .row.audrey { --dot: var(--accent); }
+.row.committed, .row.ok { --dot: var(--ok); } .row.blocked, .row.rejected, .row.error { --dot: var(--stop); }
+.row.pending_approval, .row.notify { --dot: var(--warn); } .row.read_back { --dot: var(--wait); }
+.list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.list > li { padding: var(--s2) 0; border-top: 1px solid var(--line); font-size: .875rem; overflow-wrap: anywhere; }
+.list > li:first-child { border-top: 0; padding-top: 0; }
+.list small { display: block; color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.empty { color: var(--muted); font-size: .875rem; margin: 0; }
+
+/* icons: a heading or label that leads with one, an icon in a soft tile, and feed rows that lead with an icon in place of the dot */
+[data-ic] > .ic:first-child { margin-right: 7px; color: var(--muted); }
+.tile { display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 9px; color: var(--accent); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+.tile .ic { width: 18px; height: 18px; vertical-align: 0; }
+.row.has-ic { padding-left: 28px; } .row.has-ic::before { display: none; }
+.row .ri { position: absolute; left: 0; top: calc(var(--s2) + 1px); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: var(--dot); background: color-mix(in srgb, var(--dot) 13%, var(--card)); }
+.row .ri .ic { width: 13px; height: 13px; vertical-align: 0; }
+
+/* ------------------------------------------------------------------ tables */
+table { border-collapse: collapse; width: 100%; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+td, th { text-align: left; padding: 7px var(--s3) 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+th { font-weight: 600; white-space: nowrap; width: 1%; color: var(--ink-2); }
+
+/* ------------------------------------------------------------------ 3D scenes (floor3d.js): labels, speech bubbles, view bar */
+.f3-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.f3-canvas:active { cursor: grabbing; }
+.f3-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.f3-tag { position: absolute; left: 0; top: 0; display: grid; gap: 1px; padding: 4px 10px; border-radius: 9px; font-size: 12px; line-height: 1.3; white-space: nowrap;
+  background: color-mix(in srgb, var(--card) 94%, transparent); border: 1px solid var(--line); color: var(--ink); box-shadow: var(--shadow-sm); }
+.f3-tag b { font-weight: 600; } .f3-tag span { color: var(--muted); font: 500 10.5px/1.35 var(--mono); }
+.f3-tag span[data-t="ok"] { color: var(--ok); } .f3-tag span[data-t="stop"] { color: var(--stop); }
+.f3-tag span[data-t="warn"] { color: var(--warn); } .f3-tag span[data-t="wait"] { color: var(--wait); }
+/* a machine's label leads with a dot in its status colour */
+.f3-asset b::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--line-strong); vertical-align: 1px; }
+.f3-asset:has(span[data-t="ok"]) b::before { background: var(--ok); } .f3-asset:has(span[data-t="wait"]) b::before { background: var(--wait); }
+.f3-asset:has(span[data-t="warn"]) b::before { background: var(--warn); } .f3-asset:has(span[data-t="stop"]) b::before { background: var(--stop); }
+.f3-asset.small { padding: 2px 8px; font-size: 11px; }
+.f3-zone { background: transparent; border: 0; box-shadow: none; padding: 0; }
+.f3-zone b { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.f3-person { border-radius: 99px; padding: 1px 9px; grid-auto-flow: column; gap: 6px; align-items: baseline; }
+.f3-bubble { white-space: normal; width: max-content; max-width: 300px; padding: 6px 10px; font-size: 13px; border-radius: 10px; }
+.f3-bubble small { color: var(--muted); font-size: 11px; font-weight: 600; }
+.f3-bubble span { color: var(--ink); font: 400 13px/1.4 var(--font); }
+.f3-bubble.worker { border-color: var(--wait); }
+.f3-bubble.audrey { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--card)); }
+.f3-bubble.stop { border-color: var(--stop); background: color-mix(in srgb, var(--stop) 9%, var(--card)); }
+.f3-bar { position: absolute; left: 10px; bottom: 10px; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; max-width: calc(100% - 20px); }
+.f3-bar .seg { background: color-mix(in srgb, var(--card) 92%, transparent); box-shadow: var(--shadow-sm); }
+.f3-bar .seg button { min-height: 30px; padding: 0 12px; font-size: .8125rem; }
+.f3-bar .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.f3-toggles { display: flex; gap: 2px 12px; padding: 0 12px; min-height: 38px; align-items: center; border-radius: var(--r); font-size: .8125rem; color: var(--ink-2);
+  background: color-mix(in srgb, var(--card) 92%, transparent); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.f3-toggles label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.f3-toggles input { min-height: 0; width: 15px; height: 15px; padding: 0; margin: 0; }
+@media (max-width: 700px) { .f3-bubble { max-width: 200px; font-size: 12px; padding: 5px 8px; } .f3-bubble span { font-size: 12px; } .f3-toggles { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* ------------------------------------------------------------------ ERPNext
+   The documents Audrey wrote to the real ERPNext: a link per document (doctype, name in mono), its state as a status
+   word, and the plain-words reason it exists. Used in the Timeline chains, the Audrey panel and the Overview. */
+.erp-doc { display: inline-flex; align-items: baseline; gap: 5px; min-width: 0; font-weight: 600; color: var(--accent); overflow-wrap: anywhere; }
+a.erp-doc { text-decoration: none; } a.erp-doc:hover { text-decoration: underline; }
+.erp-doc .ic { width: 13px; height: 13px; flex: none; align-self: center; }
+.erp-doc code { font: 500 .75rem var(--mono); padding: 1px 5px; border-radius: 4px; background: var(--accent-soft); color: inherit; }
+.btn.erp-open { min-height: 36px; padding: 0 12px; font-size: .8125rem; color: var(--accent); }
+.btn.erp-open:hover { background: var(--hover); border-color: transparent; }
+.btn.erp-open::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }   /* connected */
+
+/* inside a Timeline chain: one row per ERPNext report, spanning the label column */
+.chain li.erp { grid-template-columns: 20px minmax(0, 1fr); }
+.chain li.erp > div { display: grid; gap: 3px; min-width: 0; }
+.chain li.erp p { margin: 0; }
+.chain .erp-h { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.chain .erp-h small { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chain li.erp[data-tone="stop"] .erp-h b, .chain li.erp[data-tone="stop"] .erp-why { color: var(--stop); }
+.chain .erp-why { font-weight: 500; overflow-wrap: anywhere; }
+.chain .erp-note { font-size: .75rem; color: var(--muted); }
+.chain .erp-docs { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.chain .erp-docs li { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; font-size: .8125rem; }
+.chain .erp-docs .st { font-size: .75rem; }
+.chain .erp-docs small { flex-basis: 100%; color: var(--ink-2); font-size: .75rem; }
+.chain.from-erp { border-style: dashed; }
+
+/* the Audrey panel: each thing she carried out, with its ERPNext documents */
+.erp-links { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: .75rem; }
+.erp-links small { color: var(--muted); margin-left: -6px; }
+
+/* the Overview: one line about the link, and per area how many documents it wrote */
+.erp-line { margin: 0; font-size: .8125rem; color: var(--ink-2); }      /* one sentence that wraps like text */
+.erp-line:empty { display: none; } .erp-line .st { margin-right: 6px; vertical-align: baseline; }
+.erp-line > span + span:not(:nth-child(2))::before { content: " · "; color: var(--muted); }
+.erp-n { display: inline-flex; gap: 6px; align-items: center; font-size: .8125rem; color: var(--ink-2); }
+.erp-n .ic { color: var(--muted); flex: none; } .erp-n[data-none] { color: var(--muted); }
+/* ?erp=split: half a screen wide, so the header keeps one row: page links show their icon, the current one its name too */
+@media (min-width: 721px) {
+  [data-erp="split"] body > header { padding: 8px 16px; column-gap: var(--s3); }
+  [data-erp="split"] body > header > #meta { display: none; }
+  [data-erp="split"] body > header > h1 { grid-row: 1 / span 2; align-self: center; }
+  [data-erp="split"] body > header nav a:not([aria-current]) { font-size: 0; gap: 0; padding: 6px 9px; }
+  [data-erp="split"] body > header nav a .n { font-size: 11px; }
+}

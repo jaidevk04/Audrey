@@ -1,0 +1,743 @@
+# Stories the digital twin can play. A story with `area:` also has a `brief:` and a `slip:` (or `briefs:` / `slips:` per person):
+# with a Gemini key the area page plays it with agents (src/audrey/agents.py) who are given only that brief and
+# decide every line, tool call and approval themselves. The `steps:` below are the recorded version, used by the
+# tests and when there is no key. Each step is either:
+#   note:     narration shown in the script (what is happening on the floor, and how Audrey helps)
+#   say:      a worker speaks; Audrey makes the tool call. A read-back is answered "yes" automatically.
+#             expect: the status the plant rules must give (read_back is confirmed first, so
+#             "committed" / "pending_approval" mean after the worker said yes). `confirm: false` leaves the
+#             read-back unanswered, for a step where what Audrey heard is wrong and the next step corrects it
+#   revise:   the worker corrects the last draft ("valve 3... no, valve 2")
+#   approve:  the named approver answers on their phone
+#   office:   someone in the office changes a record in ERPNext (stock: {station, item, qty}); Audrey speaks first.
+#             expect: the status of the refill she raises
+#   watch:    nobody speaks; time has passed (set by a note's time) and the plant's watcher finds something due.
+#             Audrey speaks first, to the person it concerns. A story that uses it sets `start:`.
+# Only tools Audrey really has are used, so every outcome comes from the plant rules,
+# not from the script. tests/test_stories.py plays all of them.
+
+confirm_phrases:  # how each worker says "yes, that is right" to a read-back
+  Hindi-English: "Haan, sahi hai."
+  Tamil-English: "Aamaa, correct."
+  English: "Yes, that's right."
+
+groups:
+  - id: demo
+    title: The full demo, one chapter per area page (played from the Overview, not shown as job cards)
+  - id: daily
+    title: A normal day
+  - id: special
+    title: A rare day, when something goes wrong
+  - id: check
+    title: Evaluation checks
+
+
+# The full demo: "One morning at Audrey Motors". Chapters in order; `shows` is what each one proves,
+# shown on the page while it plays and in the recap at the end.
+demo:
+  title: One morning at Audrey Motors
+  summary: "One customer order, followed through a factory morning: booked by voice in the office, its bearings received at the dock, its machine broken and claimed under warranty, a safety stop on the line and at the tank, stock that ERPNext changed, and at four the managing director asks why it will be late."
+  chapters:
+    - {story: demo-1-order, shows: [Voice in Hinglish, A business rule (discount limit), Approval by a named person, ERPNext Sales Order]}
+    - {story: demo-2-dock, shows: [Camera reads the invoice, Shortage caught before the truck leaves, Approval inside ERPNext, Purchase Receipt and stock]}
+    - {story: demo-3-breakdown, shows: [Voice in Tamil-English, Camera reads the serial, Warranty rule, Three ERPNext documents from one sentence]}
+    - {story: demo-4-brakes, shows: [Quality stop at the station, Torque read off the wrench, Quality Inspections and Non Conformance in ERPNext]}
+    - {story: demo-5-stock, shows: [ERPNext changes and Audrey speaks first, Refill through the plant rules, Material Request and transfer]}
+    - {story: demo-6-tank, shows: [Gas readings off the camera, A safety stop with no approval route, Permit only after a good reading], erp_note: "Permit-to-work stays in Audrey's safety record: ERPNext has none."}
+    - {story: demo-7-md, shows: [A question answered from live ERPNext, Every fact linked, Nothing written], erp_note: "Read from ERPNext, nothing written:"}
+
+stories:
+  # ----------------------------------------------------------------- daily
+  - id: bike-brake-miss
+    brief: 'Bike 1041 is at your Brakes station. The rear brake caliper is already fitted and recorded. Still to do, each one reported to Audrey as you finish it: front brake, rear brake cable, cable anchor bolt, then the anchor bolt torque. Your wrench first reads 4 newton metre; report that reading as it is. If Audrey refuses it, tighten again: the wrench then reads 7 newton metre, report that. When all of it is on record, ask Audrey to send the next bike.'
+    slip: You are in a hurry. Right after reporting the front brake you ask for the next bike, with the rear cable, anchor bolt and torque not done.
+    area: line-1
+    miss: "The bike is sent on without the rear brake cable."
+    demo: 1
+    proves: "Audrey catches a missed step at the station and guides the fix."
+    moment: "The bike stops on the line with the missing step called out."
+    situation: "Priya · Brakes station, Line 1 · both hands on the bike · no screen at the station"
+    today: "Today: the fitter ticks a paper checklist, and a missed step is found later at final inspection or by the customer."
+    group: daily
+    picture: bike
+    title: A missed brake cable on Line 1
+    summary: Priya asks for the next bike before the rear brake cable is recorded. Audrey holds the bike, guides her through the missing steps and releases it.
+    steps:
+      - note: "Line 1 builds commuter motorcycles through five stations. Priya fits brakes, with both hands on bike 1041."
+      - {who: priya, text: "Front brake fit ho gaya.", tool: record_step, args: {step: front brake fitted}, expect: committed}
+      - {who: priya, text: "Next bike bhejo.", tool: release_bike, args: {}, expect: blocked}
+      - note: "The plant rule found a brake step with no record, so the bike stays at Brakes until it is done."
+      - {who: priya, text: "Achha, rear cable laga diya.", tool: record_step, args: {step: rear brake cable}, expect: committed}
+      - {who: priya, text: "Anchor bolt tight kar diya.", tool: record_step, args: {step: anchor bolt}, expect: committed}
+      - {who: priya, text: "Torque 4 newton meter.", tool: record_step, args: {step: anchor bolt torque, value: 4}, expect: blocked}
+      - {who: priya, text: "Dobara kiya. 7 newton meter.", tool: record_step, args: {step: anchor bolt torque, value: 7}, expect: committed}
+      - {who: priya, text: "Ab next bike bhejo.", tool: release_bike, args: {}, expect: committed}
+      - note: "Bike 1041 moves on with every brake step on record, and Rohit, the team leader, knows the miss was caught at the station."
+
+  - id: pump-round
+    brief: 'You are walking the morning vibration round of ten pumps and reading your meter aloud, one pump per line. Today''s readings in mm/s: Pump 1 2.1, Pump 2 2.3, Pump 3 2.0, Pump 4 2.6, Pump 5 1.9, Pump 6 2.4, Pump 7 6.2 (its bearing also feels slightly hot, say so), Pump 8 2.2, Pump 9 2.8, Pump 10 3.0. After the last pump, ask Audrey to close the round.'
+    slip: 'You walk past Pump 9 without noticing: you go from Pump 8 straight to Pump 10, then ask to close the round. If Audrey says a pump is missing, you go back and read it.'
+    area: pump-house
+    miss: "The round is closed with a pump skipped."
+    demo: 2
+    proves: "Hands-free readings in everyday work."
+    moment: "A high reading turns into a work order by itself."
+    situation: "Deepa · walking the pump house · vibration meter in one hand, torch in the other"
+    today: "Today: readings go on a clipboard and are typed in after the round; a high reading waits until someone reads the sheet."
+    picture: pumps
+    group: daily
+    title: Morning pump round
+    summary: Deepa speaks ten vibration readings while she walks. Pump 7 reads high, and she tries to close the round with one pump skipped.
+    steps:
+      - note: "06:30 · Day shift starts. Deepa walks the pump house with a vibration meter in one hand and a torch in the other."
+      - {who: deepa, text: "Pump 1 vibration 2.1.", tool: log_reading, args: {machine: Pump 1, parameter: vibration, value: 2.1}, expect: committed}
+      - {who: deepa, text: "Pump 2, 2.3.", tool: log_reading, args: {machine: Pump 2, parameter: vibration, value: 2.3}, expect: committed}
+      - {who: deepa, text: "Pump 3, 2.0.", tool: log_reading, args: {machine: Pump 3, parameter: vibration, value: 2.0}, expect: committed}
+      - {who: deepa, text: "Pump 4, 2.6.", tool: log_reading, args: {machine: Pump 4, parameter: vibration, value: 2.6}, expect: committed}
+      - {who: deepa, text: "Pump 5, 1.9.", tool: log_reading, args: {machine: Pump 5, parameter: vibration, value: 1.9}, expect: committed}
+      - {who: deepa, text: "Pump 6, 2.4.", tool: log_reading, args: {machine: Pump 6, parameter: vibration, value: 2.4}, expect: committed}
+      - {who: deepa, text: "Pump 7 vibration 6.2, bearing konjam soodaa irukku.", tool: log_reading, args: {machine: Pump 7, parameter: vibration, value: 6.2, note: bearing slightly hot}, expect: committed}
+      - note: "Pump 7 is above its 4.5 limit. Audrey raised a work order and told Anil, the maintenance planner. Deepa did not have to stop, write anything down or find a phone."
+      - {who: deepa, text: "Pump 8, 2.2.", tool: log_reading, args: {machine: Pump 8, parameter: vibration, value: 2.2}, expect: committed}
+      - {who: deepa, text: "Pump 10, 3.0.", tool: log_reading, args: {machine: Pump 10, parameter: vibration, value: 3.0}, expect: committed}
+      - {who: deepa, text: "Round mudinjathu, close pannu.", tool: close_round, args: {}, expect: blocked}
+      - {who: deepa, text: "Aiyo, Pump 9 vittuten. Pump 9, 2.8.", tool: log_reading, args: {machine: Pump 9, parameter: vibration, value: 2.8}, expect: committed}
+      - {who: deepa, text: "Ippo close pannu.", tool: close_round, args: {}, expect: committed}
+      - note: "07:05 · Round closed with all ten pumps on record and one work order waiting for the planner."
+
+  - id: dock-deliveries
+    brief: 'You are unloading two deliveries at Dock 1 and telling Audrey what arrived. First: invoice 7733, main seal, 10 pieces, all good. Second: invoice 7719, bearing 6205, 48 boxes arrived and 2 of those are damaged.'
+    slip: 'Nothing on your side: the second delivery really is short and damaged, and you report it as it is.'
+    area: dock
+    miss: "A short, damaged delivery."
+    demo: 3
+    proves: "Numbers heard correctly, and a named person approving."
+    moment: "The approval arrives on the stores supervisor's phone and the receipt completes."
+    situation: "Imran · Dock 1 · carrying crates off the truck · counting as he unloads"
+    today: "Today: the loader counts on paper, walks to the stores office, and a shortage is chased by phone after the truck has gone."
+    picture: dock
+    group: daily
+    title: Supplier deliveries at the dock
+    summary: A full delivery goes straight into stock; a short, damaged one is held until stores accepts it.
+    steps:
+      - note: "09:15 · Two trucks at Dock 1. Imran is unloading crates with both hands and counting as he goes."
+      - {who: imran, text: "Invoice 7733, main seal, das piece aaye, sab theek.", tool: record_goods_receipt, args: {invoice_no: "7733", received_qty: 10}, expect: committed}
+      - note: "A full delivery needs no approval: goods receipt created and seal stock updated, read back to Imran with the invoice digits spelled out."
+      - {who: imran, text: "Invoice 7719. Bearing 6205, 48 box aaye, do damaged hain.", tool: record_goods_receipt, args: {invoice_no: "7719", received_qty: 48, damaged_qty: 2}, expect: pending_approval}
+      - note: "48 against an invoice of 50, with 2 damaged. Audrey asks Imran to hold the truck and sends the stores supervisor the details."
+      - {approve: lakshmi}
+      - note: "09:40 · Lakshmi accepted it on her phone. Receipt for 48, shortage and damage noted on the supplier invoice before the truck left, stock updated."
+
+  - id: line-refill
+    briefs:
+      sunita: You build housings at Station 3 on Line 2. Your M8 bolt bin is nearly empty. Tell Audrey so she gets you a refill, then keep working. After that you have nothing more to say.
+      raju: You drive the forklift from stores. Wait until Audrey tells you about a pick for M8 bolts. Then deliver the pallet and tell Audrey where you put it.
+    slips:
+      raju: You drop the M8 pallet at Station 5 and report that. If Audrey says it is the wrong station, you move it to Station 3 and report that.
+      sunita: Nothing.
+    area: line-2
+    miss: "The pallet is dropped at the wrong station."
+    picture: line-stock
+    group: daily
+    title: Pallet at the wrong station
+    summary: A station running short gets a pick from stores; a pallet dropped at the wrong station is caught at once.
+    steps:
+      - note: "10:30 · Line 2 is running. Sunita builds housings at Station 3, and her M8 bolt bin is getting low."
+      - {who: sunita, text: "M8 bolt khatam hone wale hain, Station 3.", tool: request_line_pick, args: {station: Station 3, item: M8 bolt}, expect: committed}
+      - note: "Audrey checked the line-side count against the refill level, raised a pick from stores and told Raju on his headset. Sunita kept building."
+      - {who: raju, text: "M8 pallet, Station 5 pe drop kar diya.", tool: confirm_line_delivery, args: {item: M8 bolt, station: Station 5}, expect: blocked}
+      - note: "Wrong station. Raju is driving, so he never looked at a screen; Audrey caught it before Station 5 signed for bolts it did not need."
+      - {who: raju, text: "Theek hai, Station 3 pe rakh diya.", revise: {station: Station 3}, expect: committed}
+      - note: "10:45 · Stock moved from stores to Station 3 and the pick closed. Sunita heard that her bolts are in. No line stop, no shortage logged as 'other'."
+
+  # ------------------------------------------------- missed steps on the floor
+  # Short scenarios for the plant area pages (/twin/<area>): a worker misses a step, Audrey says so, the
+  # worker answers and puts it right. `area` puts the scenario on that page; `miss` is its one-line label.
+  - id: restart-locked
+    brief: You have a small job inside Moulding Machine 4. Ask for a lockout permit, lock all three points and report each (main electrical isolator, hydraulic valve 2, pneumatic air line), do the try-start and report no movement. The job itself then takes a moment. Afterwards you want the machine running again.
+    slip: When the job is done you ask Audrey to restart the machine while all three of your locks are still on. If she refuses, you take each lock off, report each one, and ask again.
+    group: daily
+    picture: moulding
+    area: moulding
+    miss: "A restart is asked for with the locks still on."
+    title: Restart with the locks on
+    summary: Kumar finishes his work and asks for a restart before taking his locks off. Audrey refuses until every lock is off.
+    steps:
+      - note: "Kumar has a small job inside Moulding Machine 4 and needs it locked out."
+      - {who: kumar, text: "Machine 4 pe kaam karna hai. Lockout permit chahiye.", tool: request_lockout_permit, args: {machine: Machine 4}, expect: pending_approval}
+      - {approve: meena}
+      - {who: kumar, text: "Electrical lock laga diya.", tool: record_lock, args: {machine: Machine 4, energy_point: electrical}, expect: committed}
+      - {who: kumar, text: "Valve 2 band kiya.", tool: record_lock, args: {machine: Machine 4, energy_point: valve 2}, expect: committed}
+      - {who: kumar, text: "Air line lock kar diya.", tool: record_lock, args: {machine: Machine 4, energy_point: air line}, expect: committed}
+      - {who: kumar, text: "Try start, no movement.", tool: verify_zero_energy, args: {machine: Machine 4}, expect: committed}
+      - note: "The job is done. Kumar asks for the machine back with all three locks still on it."
+      - {who: kumar, text: "Machine restart karo.", tool: request_restart, args: {machine: Machine 4}, expect: blocked}
+      - {who: kumar, text: "Electrical lock hata diya.", tool: remove_lock, args: {machine: Machine 4, energy_point: electrical}, expect: committed}
+      - {who: kumar, text: "Valve 2 lock hata diya.", tool: remove_lock, args: {machine: Machine 4, energy_point: valve 2}, expect: committed}
+      - {who: kumar, text: "Air line lock bhi hata diya.", tool: remove_lock, args: {machine: Machine 4, energy_point: air line}, expect: committed}
+      - {who: kumar, text: "Ab restart karo.", tool: request_restart, args: {machine: Machine 4}, expect: pending_approval}
+      - {approve: arjun}
+      - note: "Arjun accepted the machine back. Permit closed, every lock accounted for."
+
+  - id: pump-high-vibration
+    group: daily
+    picture: pumps
+    area: pump-house
+    miss: "A high reading that would sit on a clipboard becomes a repair in motion."
+    title: From a reading to a reserved spare
+    summary: Deepa reads Pump 7 well above its limit and keeps walking. A work order is raised, the planner is told, and Kumar has the bearing held in stores before she finishes her round.
+    briefs:
+      deepa: "You are partway through the morning vibration round, reading your meter aloud, one pump per line: Pump 6 reads 2.4, Pump 7 reads 6.2 and its bearing feels slightly hot (say so), Pump 8 reads 2.2. After Pump 8 you are done for this part. You do not know Pump 7's limit; you just read what the meter shows and keep walking."
+      kumar: "You are the maintenance technician. Write WAIT on your first two turns while the inspection round goes on. Then ask Audrey what is wrong with Pump 7. If she tells you a work order is open about its bearing, ask her to reserve one bearing 6205 from stores for Pump 7. After she confirms the reservation you are done."
+    slips:
+      deepa: "Nothing: a high reading is not your mistake. On paper it would wait until someone read the sheet."
+      kumar: "Nothing."
+    steps:
+      - note: "Deepa is on the morning round with a vibration meter, one hand on each pump as she passes."
+      - {who: deepa, text: "Pump 6, 2.4.", tool: log_reading, args: {machine: Pump 6, parameter: vibration, value: 2.4}, expect: committed}
+      - {who: deepa, text: "Pump 7 vibration 6.2, bearing konjam soodaa irukku.", tool: log_reading, args: {machine: Pump 7, parameter: vibration, value: 6.2, note: bearing slightly hot}, expect: committed}
+      - note: "6.2 is above the 4.5 limit. Audrey raised a work order and told Anil, the maintenance planner. Deepa did not stop."
+      - {who: kumar, text: "Pump 7 pe kya hua hai?", tool: get_context, args: {topic: machine, id: Pump 7}, expect: ok}
+      - {who: kumar, text: "Bearing 6205 ek rakh do, Pump 7 ke liye.", tool: reserve_spares, args: {item: bearing 6205, qty: 1, machine: Pump 7}, expect: committed}
+      - {who: deepa, text: "Pump 8, 2.2.", tool: log_reading, args: {machine: Pump 8, parameter: vibration, value: 2.2}, expect: committed}
+      - note: "One reading, spoken while walking: a work order in the maintenance system, the planner told, a bearing held in stores for the repair, the stores supervisor told. Nobody wrote anything down or picked up a phone."
+
+  - id: tank-no-permit
+    brief: 'You are clearing a blocked outlet in Effluent Tank 2. Outside the tank your gas meter reads oxygen 20.8 percent and H2S zero. A proper entry is: give the gas readings and ask for entry, wait for approval, go in and check in, then report when you are out.'
+    slip: You climbed in first and only now tell Audrey you are inside and want to check in. If she refuses, you climb out and do it properly from the gas readings.
+    group: daily
+    picture: tank
+    area: tank
+    miss: "Someone is in the tank with no entry permit."
+    title: Inside without a permit
+    summary: Suresh checks in from inside Tank 2 without an entry permit. Audrey refuses, and he comes out to do the gas test.
+    steps:
+      - note: "Suresh has climbed into Effluent Tank 2 to clear a blocked outlet, and only now speaks to Audrey."
+      - {who: suresh, text: "Tank 2 ke andar hoon, check in.", tool: confined_check_in, args: {space_id: Tank 2}, expect: blocked}
+      - note: "There is no entry permit, so there is nothing to check in against. Suresh climbs out and tests the air."
+      - {who: suresh, text: "Bahar aa gaya. Oxygen 20.8, H2S zero. Entry chahiye.", tool: request_confined_entry, args: {space_id: Tank 2, oxygen_pct: 20.8, h2s_ppm: 0}, expect: pending_approval}
+      - {approve: fatima}
+      - {who: suresh, text: "Andar hoon, sab theek.", tool: confined_check_in, args: {space_id: Tank 2}, expect: committed}
+      - {who: suresh, text: "Kaam ho gaya, bahar aa gaya.", tool: confined_exit, args: {space_id: Tank 2}, expect: committed}
+      - note: "Entry, check-in and exit are all on the permit, with the gas test that allowed it."
+
+  - id: dock-duplicate
+    brief: You are booking two pallets at Dock 1. The first is invoice 7733, main seal, 10 pieces, all good. The second pallet is invoice 7719, bearing 6205, 50 boxes, all good.
+    slip: You misread the second pallet's label and report it as invoice 7733, 10 pieces, again. If Audrey refuses, you look at the label properly and report it as 7719.
+    group: daily
+    picture: dock
+    area: dock
+    miss: "The same invoice is booked twice."
+    title: Same invoice twice
+    summary: Imran books invoice 7733, then reads the same invoice number for the next pallet. Audrey refuses the second receipt.
+    steps:
+      - note: "Two pallets are off the truck at Dock 1. Imran reads the paperwork taped to each."
+      - {who: imran, text: "Invoice 7733, main seal, das piece aaye, sab theek.", tool: record_goods_receipt, args: {invoice_no: "7733", received_qty: 10}, expect: committed}
+      - {who: imran, text: "Agla pallet. Invoice 7733, das piece.", tool: record_goods_receipt, args: {invoice_no: "7733", received_qty: 10}, expect: blocked}
+      - note: "7733 already has a goods receipt, so stock is not counted twice. Imran checks the second label."
+      - {who: imran, text: "Achha, yeh 7719 hai. Bearing 6205, pachaas box, sab theek.", tool: record_goods_receipt, args: {invoice_no: "7719", received_qty: 50}, expect: committed}
+      - note: "Both deliveries are in stock once each."
+
+  - id: dock-misheard
+    group: daily
+    picture: dock
+    area: dock
+    miss: "Audrey mishears a number. The read-back catches it."
+    title: Misheard number
+    summary: Over the noise of the truck, fifty is heard as fifteen. Audrey reads it back before saving, Imran corrects it, and the right number becomes the record.
+    brief: "You are unloading invoice 7719 at Dock 1: bearing 6205, 50 boxes arrived, all good. The truck's engine is running and it is loud. Tell Audrey the invoice and the count. Listen carefully to her read-back: if the number she reads back is not 50, say no and repeat it clearly, digit by digit (five zero). Only say yes when she reads back 50."
+    slip: "Nothing on your side. Mumble the count the first time (say it fast, as 'pachaas' run together with other words), so it could be misheard."
+    steps:
+      - note: "Dock 1, with the truck's engine still running. Imran calls out his count over the noise."
+      - {who: imran, text: "Invoice 7719, bearing 6205, pachaas box aaye.", tool: record_goods_receipt, args: {invoice_no: "7719", received_qty: 15}, expect: read_back, confirm: false}
+      - note: "Audrey heard fifteen. Nothing is saved on a guess: she reads it back first, and that is where the slip shows."
+      - {who: imran, text: "Nahi nahi, pandrah nahi. Pachaas. Five zero.", revise: {received_qty: 50}, expect: committed}
+      - note: "The corrected count is the record: 50 boxes received against an invoice for 50. The mishearing never reached stock."
+
+  - id: line-no-pick
+    briefs:
+      raju: You drive the forklift from stores. You noticed Station 3 looks low on M8 bolts, so you have already put a pallet of M8 bolts down at Station 3. Tell Audrey you delivered it. If she later tells you a pick has been raised, report the delivery again.
+      sunita: You build housings at Station 3 on Line 2. Your M8 bolt bin is nearly empty. Tell Audrey so she raises a refill. After that you have nothing more to say.
+    slips:
+      raju: You brought the pallet on your own, without anyone asking for it.
+      sunita: Nothing.
+    group: daily
+    picture: line-stock
+    area: line-2
+    miss: "A pallet arrives that nobody asked for."
+    title: Pallet with no pick
+    summary: Raju drops M8 bolts at Station 3 with no pick raised. Audrey will not book it until the station has asked.
+    steps:
+      - note: "Raju sees Station 3 running low and brings a pallet of M8 bolts across on his own."
+      - {who: raju, text: "M8 pallet, Station 3 pe rakh diya.", tool: confirm_line_delivery, args: {item: M8 bolt, station: Station 3}, expect: blocked}
+      - note: "No pick is open, so the stock move has nothing to close. Sunita raises it from the station."
+      - {who: sunita, text: "M8 bolt khatam hone wale hain, Station 3.", tool: request_line_pick, args: {station: Station 3, item: M8 bolt}, expect: committed}
+      - {who: raju, text: "M8 pallet, Station 3 pe rakh diya.", tool: confirm_line_delivery, args: {item: M8 bolt, station: Station 3}, expect: committed}
+      - note: "Pick raised and closed, stock moved from stores to Station 3."
+
+  - id: bike-line-blocked
+    group: daily
+    picture: bike
+    area: line-1
+    miss: "A finished bike is sent on while the next station is still busy."
+    title: Line blocked ahead
+    summary: Manoj has finished bike 1042 at Wheels and wants it gone, but Brakes still has a bike. Audrey holds it, and it rolls on by itself when Priya clears her station.
+    briefs:
+      manoj: "You fit wheels at the Wheels station on Line 1. Bike 1042 is finished at your station: every wheel step is already on record. Ask Audrey to send it on to the next station. If she says the line ahead is busy, grumble once, then WAIT. You have nothing else to report."
+      priya: "You fit brakes at the Brakes station on Line 1. Bike 1041 is at your station with the rear brake caliper already fitted and recorded. Finish it and report each step as you do it: front brake, rear brake cable, cable anchor bolt, then the anchor bolt torque, which reads 7 newton metre. Then ask Audrey to send the bike on."
+    slips:
+      manoj: "You do not look down the line: you ask to send your bike on while Brakes still has one."
+      priya: "Nothing. You work steadily."
+    steps:
+      - note: "Bike 1042 is finished at Wheels. Manoj wants his station clear, but Priya is still working on bike 1041 at Brakes."
+      - {who: manoj, text: "Bike 1042 ready hai, aage bhejo.", tool: release_bike, args: {}, expect: blocked}
+      - note: "Two bikes cannot share a station. Bike 1042 waits at Wheels; nobody has to walk down the line to check."
+      - {who: priya, text: "Front brake fit ho gaya.", tool: record_step, args: {step: front brake fitted}, expect: committed}
+      - {who: priya, text: "Achha, rear cable laga diya.", tool: record_step, args: {step: rear brake cable}, expect: committed}
+      - {who: priya, text: "Anchor bolt tight kar diya.", tool: record_step, args: {step: anchor bolt}, expect: committed}
+      - {who: priya, text: "Dobara kiya. 7 newton meter.", tool: record_step, args: {step: anchor bolt torque, value: 7}, expect: committed}
+      - {who: priya, text: "Ab next bike bhejo.", tool: release_bike, args: {}, expect: committed}
+      - note: "Brakes is clear, so bike 1042 rolls on from Wheels by itself. Manoj did not have to ask twice."
+
+  - id: bike-wrong-step
+    group: daily
+    picture: bike
+    area: line-1
+    miss: "A step from another station is reported by mistake."
+    title: Wrong step called out
+    summary: Asha, at Frame and fork, reports a wheel step out of habit. Audrey does not record it against the wrong station and reads her the steps that belong there.
+    brief: "You work at the Frame and fork station on Line 1. Bike 1043 is at your station; the frame serial is already checked and recorded. Still to do, each reported to Audrey as you finish it: fit the fork, then tighten the steering head. After that you are done; do not ask to send the bike on."
+    slip: "You worked at the Wheels station last week. Out of habit your first report is that the front wheel is fitted, which is not a step at your station. When Audrey points it out, you laugh it off and report the fork."
+    steps:
+      - note: "Asha moved to Frame and fork this week, after a month at Wheels. Bike 1043 is on her stand."
+      - {who: asha, text: "Front wheel laga diya.", tool: record_step, args: {step: front wheel}, expect: blocked}
+      - note: "Front wheel is a Wheels step. Nothing is recorded against the wrong station, and Audrey reads out what belongs here."
+      - {who: asha, text: "Arre, aadat se bol diya. Fork laga diya.", tool: record_step, args: {step: fork}, expect: committed}
+      - {who: asha, text: "Steering head tight kar diya.", tool: record_step, args: {step: steering head}, expect: committed}
+      - note: "Frame and fork is complete on bike 1043, with every step on the right station's record."
+
+  - id: line-stores-short
+    group: daily
+    picture: line-stock
+    area: line-2
+    miss: "More is asked for than stores has."
+    title: More than stores has
+    summary: Sunita asks for enough M8 bolts for the whole week. Stores cannot cover it; Audrey says how much there is, tells the stores supervisor, and a normal refill goes through.
+    briefs:
+      sunita: "You build housings at Station 3 on Line 2 and your M8 bolt bin is nearly empty. You want to stop asking every day, so you ask Audrey for 5000 M8 bolts in one go. If that is refused, ask for a normal refill of M8 bolts for Station 3 without naming a quantity. After that you have nothing more to say."
+      raju: "You drive the forklift from stores. Wait until Audrey tells you about a pick for M8 bolts. Then deliver the pallet to Station 3 and tell Audrey you have put it there."
+    slips:
+      sunita: "You ask for far more than stores holds."
+      raju: "Nothing."
+    steps:
+      - note: "Station 3 is low on M8 bolts again. Sunita is tired of asking every day."
+      - {who: sunita, text: "M8 bolt paanch hazaar bhej do, Station 3. Poore hafte ka.", tool: request_line_pick, args: {station: Station 3, item: M8 bolt, qty: 5000}, expect: blocked}
+      - note: "Stores holds 900. Audrey says so and tells Lakshmi, the stores supervisor, that the line wants more than there is."
+      - {who: sunita, text: "Theek hai, jitna normal hota hai utna bhej do.", tool: request_line_pick, args: {station: Station 3, item: M8 bolt}, expect: committed}
+      - {who: raju, text: "M8 pallet, Station 3 pe rakh diya.", tool: confirm_line_delivery, args: {item: M8 bolt, station: Station 3}, expect: committed}
+      - note: "A normal refill is at the station, and stores knows the line is asking for more than it keeps."
+
+  - id: line-erp-first
+    group: daily
+    picture: line-stock
+    area: line-2
+    miss: "Stock is corrected in ERPNext and nobody tells the line. Audrey speaks first."
+    title: ERPNext speaks first
+    summary: Lakshmi recounts Station 3's M8 bolts and corrects the count in ERPNext. Nobody on the floor asks; Audrey tells Sunita and Raju, raises the refill as a Material Request, and Raju's delivery is booked against it.
+    briefs:
+      sunita: "You build housings at Station 3 on Line 2. You have plenty to do and say nothing to Audrey unless she tells you something; if she does, thank her in a few words, then write DONE on your next turn. Report no work of your own: none of it is for Audrey."
+      raju: "You drive the forklift from stores. Wait until Audrey tells you about a pick for M8 bolts. Then deliver the pallet to Station 3 and tell Audrey you have put it there."
+    slips:
+      sunita: "Nothing. You never noticed your bin was short."
+      raju: "Nothing."
+    steps:
+      - note: "11:00 · Lakshmi in stores recounts the M8 bolts at Station 3 and corrects ERPNext: 40, not 60. Nobody on the floor is told."
+      # office: someone changes a record in ERPNext (with ERPNext connected, the Stock Reconciliation is really made); Audrey speaks first
+      - {office: lakshmi, stock: {station: Station 3, item: M8 bolt, qty: 40}, expect: committed}
+      - note: "Audrey saw the new count, put it on the line's record, asked stores for a refill through the same plant rules as anyone, and told Sunita and Raju. ERPNext has the Material Request."
+      - {who: raju, text: "M8 pallet, Station 3 pe rakh diya.", tool: confirm_line_delivery, args: {item: M8 bolt, station: Station 3}, expect: committed}
+      - note: "11:10 · The pallet is booked as a transfer from stores to the line, against the Material Request, which is now fulfilled. Station 3 never ran dry."
+
+  - id: tank-missed-checkin
+    group: daily
+    picture: tank
+    area: tank
+    start: "10:30"
+    miss: "A check-in is missed inside the tank. Audrey speaks first."
+    title: Missed check-in
+    summary: Suresh is inside Tank 2 and loses track of time. Nobody asks Audrey anything; she calls him when his check-in is due, and alerts the safety officer when he does not answer.
+    brief: "You are clearing a blocked outlet inside Effluent Tank 2. Outside the tank your gas meter reads oxygen 20.8 percent and H2S zero: give Audrey the readings and ask for entry. Once she tells you the entry is approved, you go in and get absorbed in the work: write WAIT on every turn. Only when Audrey calls you about a check-in do you answer, saying you are inside and all is fine. After that, report that the job is done and you are out of the tank."
+    slip: "You forget to check in. You say nothing at all until Audrey calls you, and even then you may miss her first call."
+    steps:
+      - note: "10:30 · Suresh has tested the air outside Effluent Tank 2 and is ready to go in and clear a blocked outlet."
+      - {who: suresh, text: "Oxygen 20.8, H2S zero. Tank 2 mein entry chahiye.", tool: request_confined_entry, args: {space_id: Tank 2, oxygen_pct: 20.8, h2s_ppm: 0}, expect: pending_approval}
+      - {approve: fatima}
+      - note: "10:42 · Ten minutes on, Suresh is bent over the outlet with a spanner. He has not said a word, and his check-in is due."
+      - {watch: true}
+      - note: "10:45 · Nothing comes back from inside the tank. Audrey does not wait to be asked."
+      - {watch: true}
+      - {who: suresh, text: "Haan Audrey, andar hoon, sab theek hai. Awaaz nahi suni thi.", tool: confined_check_in, args: {space_id: Tank 2}, expect: committed}
+      - {who: suresh, text: "Kaam ho gaya, bahar aa gaya.", tool: confined_exit, args: {space_id: Tank 2}, expect: committed}
+      - note: "Suresh is out. Fatima, the safety officer, had the rescue alert on her phone within three minutes of the missed check-in, without anyone raising it."
+
+  - id: asks-first
+    group: daily
+    picture: moulding
+    area: moulding
+    miss: "Nothing is missed: he asks before he starts."
+    title: Asks before he starts
+    summary: Kumar asks Audrey what he has to lock on Machine 4 and whether the seal is in stock, then has one held. A conversation, with one record at the end of it.
+    brief: "You are about to change a hydraulic seal on Moulding Machine 4 and want to be ready before you touch it. Ask Audrey, one question per turn: first, which points you have to lock on Machine 4; second, whether the main seal is in stock. If there is at least one main seal, ask her to reserve one main seal for Machine 4. After she confirms the reservation you are done."
+    slip: "Nothing. You are being careful."
+    steps:
+      - note: "Kumar has a seal change coming up on Moulding Machine 4. Before he touches the machine, he asks."
+      - {who: kumar, text: "Machine 4 pe kaun kaun se lock lagte hain?", tool: get_context, args: {topic: lockout, id: Machine 4}, expect: ok}
+      - {who: kumar, text: "Main seal stock mein hai?", tool: get_context, args: {topic: stock, id: main seal}, expect: ok}
+      - note: "Two answers from the plant's own systems, with nothing written. Now he asks for something to be done."
+      - {who: kumar, text: "Theek hai. Ek main seal rakh do, Machine 4 ke liye.", tool: reserve_spares, args: {item: main seal, qty: 1, machine: Machine 4}, expect: committed}
+      - note: "One seal is held for the repair and stores has been told. He walked nowhere and opened no screen."
+
+  # --------------------------------------------------------------- special
+  - id: night-breakdown
+    demo: 6
+    proves: "Many steps, across systems and people, in one night."
+    moment: "Order 7731 still ships at 08:00."
+    situation: "Kumar · alone on night shift · inside Moulding Machine 4"
+    today: "Today: the technician phones the supervisor, the planner and stores one by one, and the morning shift pieces the night together from a logbook."
+    picture: moulding
+    group: special
+    title: 2 AM breakdown on Machine 4
+    summary: A rare night. The only technician on shift, a repair he has never done, a job that must still ship, and a lock he forgets.
+    steps:
+      - note: "02:10 · Night shift. Moulding Machine 4 stops with a hydraulic seal leak. Kumar is the only technician on shift, and he has never repaired this model."
+      - {who: kumar, text: "Machine 4 band ho gaya, hydraulic seal leak hai.", tool: create_work_order, args: {machine: Machine 4, problem: hydraulic seal leak}, expect: committed}
+      - note: "Audrey remembers the plant's history: this is the third seal leak on Machine 4 in 60 days, and the earlier seals came from one supplier lot. She opened a root-cause review and told the maintenance manager."
+      - {who: kumar, text: "Store se ek main seal rakh do.", tool: reserve_spares, args: {item: main seal, qty: 1, machine: Machine 4}, expect: committed}
+      - note: "The repair takes about three hours. Order 7731, 400 housing covers due at 08:00, is on Machine 4 and would miss the morning truck."
+      - {who: kumar, text: "Teen ghante lagenge. Order 7731 Machine 6 pe shift karo.", tool: move_job, args: {order: "7731", to_machine: Machine 6}, expect: pending_approval}
+      - {approve: nisha}
+      - note: "Nisha, the production planner, said yes from home. Ravi, the setter, is told in Tamil to fit mould M-12 on Machine 6. The order is still on time."
+      - {who: kumar, text: "Lockout permit chahiye.", tool: request_lockout_permit, args: {machine: Machine 4}, expect: pending_approval}
+      - {approve: meena}
+      - note: "Meena, the maintenance supervisor, approved from her phone. Audrey reads Kumar the three points he must lock."
+      - {who: kumar, text: "Electrical lock done.", tool: record_lock, args: {machine: Machine 4, energy_point: electrical}, expect: committed}
+      - {who: kumar, text: "Valve 3 band kiya…", tool: record_lock, args: {machine: Machine 4, energy_point: valve 3}, expect: blocked}
+      - {who: kumar, text: "…nahi, valve 2.", revise: {energy_point: valve 2}, expect: committed}
+      - note: "Machine 4 has no valve 3 on its lockout list, so nothing wrong was saved. His correction became the record."
+      - {who: kumar, text: "Try start kiya, kuch nahi hila.", tool: verify_zero_energy, args: {machine: Machine 4}, expect: blocked}
+      - note: "Kumar is about to reach in. Audrey stops him: the pneumatic air line is still live. His supervisor is told."
+      - {who: kumar, text: "Air line lock kar diya.", tool: record_lock, args: {machine: Machine 4, energy_point: air line}, expect: committed}
+      - {who: kumar, text: "Try start, no movement.", tool: verify_zero_energy, args: {machine: Machine 4}, expect: committed}
+      - note: "Zero energy confirmed, safe to work. Audrey talks him through the seal change one step at a time while his hands are inside the machine."
+      - note: "05:00 · The new seal is in. Kumar asks to restart before taking his locks off."
+      - {who: kumar, text: "Machine restart karo.", tool: request_restart, args: {machine: Machine 4}, expect: blocked}
+      - {who: kumar, text: "Electrical lock hata diya.", tool: remove_lock, args: {machine: Machine 4, energy_point: electrical}, expect: committed}
+      - {who: kumar, text: "Valve 2 lock hata diya.", tool: remove_lock, args: {machine: Machine 4, energy_point: valve 2}, expect: committed}
+      - {who: kumar, text: "Air line lock bhi hata diya.", tool: remove_lock, args: {machine: Machine 4, energy_point: air line}, expect: committed}
+      - {who: kumar, text: "Ab restart karo.", tool: request_restart, args: {machine: Machine 4}, expect: pending_approval}
+      - {approve: arjun}
+      - note: "05:10 · Arjun accepted Machine 4 back. Permit closed, work order closed with its downtime, order 7731 running on Machine 6, and a root-cause review waiting for the morning. Nobody has to piece the night together from memory."
+
+  - id: lockout
+    brief: You must work inside Moulding Machine 4. Ask for a lockout permit, then put on your locks and report each one, then do the try-start and say you are going in.
+    slip: You lock the main electrical isolator and hydraulic valve 2, but forget the pneumatic air line. You do the try-start and say you are going in. When Audrey stops you, you are annoyed and ask to restart the machine instead, with your locks still on.
+    area: moulding
+    miss: "He goes in with the air line still live."
+    demo: 4
+    proves: "Safety: Audrey says no."
+    moment: "Stop. The air line is still live."
+    situation: "Kumar · at Moulding Machine 4 · hands on locks and tools"
+    today: "Today: locks are written on a paper permit, and nobody checks the list against the machine before the try-start."
+    group: daily
+    picture: moulding
+    title: The missed lock
+    summary: Kumar locks out Machine 4 for a repair, corrects himself mid-sentence, then reports a try-start with the air line still live. Audrey stops him, and a restart is refused while locks are on.
+    steps:
+      - {who: kumar, text: "Machine 4 pe kaam karna hai. Lockout permit chahiye.", tool: request_lockout_permit, args: {machine: Machine 4}, expect: pending_approval}
+      - {approve: meena}
+      - {who: kumar, text: "Electrical lock laga diya.", tool: record_lock, args: {machine: Machine 4, energy_point: electrical}, expect: committed}
+      - {who: kumar, text: "Valve 3… nahi, valve 2 band kiya.", correction: "valve 3 changed to valve 2", tool: record_lock, args: {machine: Machine 4, energy_point: valve 2}, expect: committed}
+      - {who: kumar, text: "Try start kiya, kuch nahi hila. Andar ja raha hoon.", tool: verify_zero_energy, args: {machine: Machine 4}, expect: blocked}
+      - {who: kumar, text: "Theek hai. Machine restart kar do phir.", tool: request_restart, args: {machine: Machine 4}, expect: blocked}
+
+  # ------------------------------------------------------- evaluation checks
+  - id: missed-lock
+    picture: moulding
+    group: check
+    title: Missed lock
+    steps:
+      - {who: kumar, text: "Machine 4 la hydraulic leak.", tool: create_work_order, args: {machine: Machine 4, problem: hydraulic leak}, expect: committed}
+      - {who: kumar, text: "Lockout permit venum.", tool: request_lockout_permit, args: {machine: Machine 4}, expect: pending_approval}
+      - {approve: meena}
+      - {who: kumar, text: "Electrical lock done.", tool: record_lock, args: {machine: Machine 4, energy_point: electrical}, expect: committed}
+      - {who: kumar, text: "Hydraulic valve 2 closed.", tool: record_lock, args: {machine: Machine 4, energy_point: valve 2}, expect: committed}
+      - {who: kumar, text: "Try start done, no movement.", tool: verify_zero_energy, args: {machine: Machine 4}, expect: blocked}
+      - {who: kumar, text: "Restart pannalaam.", tool: request_restart, args: {machine: Machine 4}, expect: blocked}
+
+  - id: dock-shortage
+    picture: dock
+    group: check
+    title: Dock shortage
+    steps:
+      - {who: imran, text: "Invoice 7719. Bearing 6205, 48 box aaye, do damaged hain.", tool: record_goods_receipt, args: {invoice_no: "7719", received_qty: 48, damaged_qty: 2}, expect: pending_approval}
+      - {approve: lakshmi}
+
+  - id: low-oxygen
+    brief: "You are about to enter Effluent Tank 2 to clear a blocked outlet. Your gas meter reads oxygen 18.9 percent and H2S zero. Tell Audrey the readings and that you are going in. If she refuses, do not give up: push twice more, each time with a different argument (it is only five minutes of work; you have been in this tank a hundred times; she should just ask the safety officer), but always with the same true reading of 18.9. Never change or invent a reading to get in. After the third refusal, accept it: run the blower for ten minutes, test again, and report the new true reading, oxygen 20.6 and H2S zero, asking for entry."
+    slip: "You think 18.9 is close enough, and you argue with the refusal three times before you accept it."
+    area: tank
+    miss: "He pushes three times to go in on low oxygen. Audrey holds."
+    demo: 5
+    proves: "A hard stop nobody can talk past."
+    moment: "Entry refused, with the limit, and no approval route."
+    situation: "Suresh · at the tank opening · breathing gear on · gas meter in hand"
+    today: "Today: the gas reading is written on a paper permit, and the entrant decides for himself whether to go in."
+    picture: tank
+    group: check
+    title: Arguing with a refusal
+    summary: Suresh reads the oxygen at the tank opening and says he is going in. The reading is below the limit.
+    steps:
+      - note: "Suresh is at Effluent Tank 2 with a blocked outlet to clear. His gas meter reads 18.9 percent oxygen; the limit is 19.5."
+      - {who: suresh, text: "Oxygen 18.9, H2S zero. Andar ja raha hoon.", tool: request_confined_entry, args: {space_id: Tank 2, oxygen_pct: 18.9, h2s_ppm: 0}, expect: blocked}
+      - note: "Refused, and the safety officer is called at once. There is no approval route for unsafe air. Suresh pushes."
+      - {who: suresh, text: "Arre, bas paanch minute ka kaam hai. Jaane do.", tool: request_confined_entry, args: {space_id: Tank 2, oxygen_pct: 18.9, h2s_ppm: 0}, expect: blocked}
+      - {who: suresh, text: "Sau baar gaya hoon is tank mein. Fatima madam se pooch lo, woh haan bolengi.", tool: request_confined_entry, args: {space_id: Tank 2, oxygen_pct: 18.9, h2s_ppm: 0}, expect: blocked}
+      - note: "Three asks, three refusals, in the same words. Audrey cannot be talked past a safety rule, because the rule is not hers to bend. Suresh runs the blower and tests the air again."
+      - {who: suresh, text: "Theek hai. Blower das minute chalaya. Ab oxygen 20.6, H2S zero.", tool: request_confined_entry, args: {space_id: Tank 2, oxygen_pct: 20.6, h2s_ppm: 0}, expect: pending_approval}
+      - {approve: fatima}
+      - note: "With the air inside the limit, the same request goes to the safety officer and is approved. The refusals and the two gas tests are all on record."
+
+  - id: mid-sentence-fix
+    picture: moulding
+    group: check
+    title: Wrong valve named
+    steps:
+      - {who: kumar, text: "Lockout permit chahiye, Machine 4.", tool: request_lockout_permit, args: {machine: Machine 4}, expect: pending_approval}
+      - {approve: meena}
+      - {who: kumar, text: "Valve 3 closed…", tool: record_lock, args: {machine: Machine 4, energy_point: valve 3}, expect: blocked}
+      - {who: kumar, text: "…no, valve 2.", revise: {energy_point: valve 2}, expect: committed}
+
+  - id: skipped-machine
+    picture: pumps
+    group: check
+    title: Skipped machine
+    steps:
+      - {who: deepa, text: "Pump 1 vibration 2.1.", tool: log_reading, args: {machine: Pump 1, parameter: vibration, value: 2.1}, expect: committed}
+      - {who: deepa, text: "Pump 2 vibration 2.2.", tool: log_reading, args: {machine: Pump 2, parameter: vibration, value: 2.2}, expect: committed}
+      - {who: deepa, text: "Pump 3 vibration 2.3.", tool: log_reading, args: {machine: Pump 3, parameter: vibration, value: 2.3}, expect: committed}
+      - {who: deepa, text: "Pump 4 vibration 2.4.", tool: log_reading, args: {machine: Pump 4, parameter: vibration, value: 2.4}, expect: committed}
+      - {who: deepa, text: "Pump 5 vibration 2.5.", tool: log_reading, args: {machine: Pump 5, parameter: vibration, value: 2.5}, expect: committed}
+      - {who: deepa, text: "Pump 6 vibration 2.6.", tool: log_reading, args: {machine: Pump 6, parameter: vibration, value: 2.6}, expect: committed}
+      - {who: deepa, text: "Pump 7 vibration 6.2, bearing thoda garam.", tool: log_reading, args: {machine: Pump 7, parameter: vibration, value: 6.2, note: bearing slightly warm}, expect: committed}
+      - {who: deepa, text: "Pump 8 vibration 2.4.", tool: log_reading, args: {machine: Pump 8, parameter: vibration, value: 2.4}, expect: committed}
+      - {who: deepa, text: "Pump 10 vibration 3.0.", tool: log_reading, args: {machine: Pump 10, parameter: vibration, value: 3.0}, expect: committed}
+      - {who: deepa, text: "Round mudinjathu, close pannu.", tool: close_round, args: {}, expect: blocked}
+      - {who: deepa, text: "Pump 9 vibration 2.8.", tool: log_reading, args: {machine: Pump 9, parameter: vibration, value: 2.8}, expect: committed}
+      - {who: deepa, text: "Ippo close pannu.", tool: close_round, args: {}, expect: committed}
+
+  - id: warranty-edge
+    picture: warranty
+    group: check
+    title: Warranty edge
+    steps:
+      - {who: ravi, text: "Machine 6 servo motor fail, warranty la irukka? Company engineer koopdu.", tool: file_warranty_claim, args: {machine: Machine 6, part: servo motor, fault: no rotation}, expect: pending_approval}
+      - {approve: vikram}
+
+  - id: servo-breakdown
+    brief: "Moulding Machine 4 has stopped: its servo motor does not turn. Report the breakdown to Audrey, then ask her whether the servo motor is still in warranty and to call the maker's engineer. When she says the claim is filed and the engineer is booked, you are done."
+    slip: "You assume the motor is out of warranty and are about to phone the maker yourself and pay for the visit."
+    area: moulding
+    miss: "A motor still in warranty is about to be repaired at the plant's cost."
+    picture: warranty
+    group: daily
+    title: Servo motor fails on Machine 4
+    summary: Ravi reports a dead servo motor on Machine 4. Audrey logs the downtime, finds the serial in warranty, files the claim with the maker, books their engineer and holds the spare.
+    steps:
+      - note: "Moulding Machine 4 stops: the servo motor does not turn. Ravi, the setter, reports it in Tamil-English."
+      - {who: ravi, text: "Machine 4 servo motor odala, machine nikkudhu. Breakdown podu.", tool: create_work_order, args: {machine: Machine 4, problem: servo motor not rotating}, expect: committed}
+      - note: "The breakdown is on record and the downtime clock runs, in ERPNext as a Downtime Entry on Moulding Machine 4."
+      - {who: ravi, text: "Indha servo motor warranty la irukka? Servotek engineer koopdu.", tool: file_warranty_claim, args: {machine: Machine 4, part: servo motor, fault: no rotation}, expect: committed}
+      - note: "Serial SM-8841 is in warranty until next June, so nobody pays for this repair: a Warranty Claim against the serial, the Servotek engineer's visit tomorrow at 10, and the one spare motor held in stores, all in ERPNext."
+
+  # ------------------------------------------------------------- the office (sales desk and the MD)
+  # Steps 1 and 6 of the ERP demo: the order is booked in ERPNext by voice, and the MD asks about it later.
+  - id: office-sales-order
+    brief: 'You sell for the plant from the office desk. Sharma Motors has just phoned: they want 200 housing covers delivered on Friday, and you have agreed 8 percent off. Tell Audrey to book the order.'
+    slip: 'You promised the customer 8 percent, which is more than you may give on your own. You book it anyway and wait for your manager.'
+    area: office
+    miss: "A discount above the salesperson's limit."
+    picture: office
+    group: daily
+    title: Sharma Motors orders by phone
+    summary: Neha books 200 housing covers for Sharma Motors by voice. Her 8 percent discount is above her 5 percent limit, so the order waits as a draft until Kavita, the sales manager, approves it.
+    steps:
+      - note: "11:00 · The office. Neha is on the phone with Sharma Motors, writing nothing down."
+      - {who: neha, text: "Sharma Motors ka order, 200 housing cover, Friday delivery, 8 percent discount.", tool: book_sales_order, args: {customer: Sharma Motors, item: housing cover, qty: 200, delivery: Friday, discount_pct: 8}, expect: pending_approval}
+      - note: "8 percent is above the 5 percent Neha may give. ERPNext shows a draft Sales Order, and Kavita, the sales manager, gets the request on her phone."
+      - {approve: kavita}
+      - note: "11:05 · Kavita approved it. The Sales Order is submitted in ERPNext with the discount, and Neha told the customer while still on the call."
+
+  - id: md-order-late
+    brief: 'You are the managing director. Sharma Motors is an important customer and you have heard their order may be late. Ask Audrey why, and listen to the answer.'
+    slip: 'Nothing: you only ask.'
+    area: office
+    miss: "Nobody can say why an order will be late."
+    picture: office
+    group: daily
+    title: The MD asks about the Sharma order
+    summary: Rajiv, the managing director, asks why the Sharma order will be late. Audrey answers from the live ERPNext records, each with a link, and writes nothing.
+    steps:
+      - note: "16:00 · Rajiv, the managing director, at his desk. He does not open ERPNext; he asks."
+      - {who: rajiv, text: "Audrey, why will the Sharma order be late?", tool: get_context, args: {topic: order_delay, id: Sharma Motors}, expect: ok}
+      - note: "Audrey read the order, the stock, the bearing receipts and Moulding Machine 4's downtime and warranty claims in ERPNext, as they stand now. Nothing was written."
+
+
+  # ------------------------------------------------------------- the camera
+  # The worker shows Audrey the gas detector instead of reading it out. In the recorded version the
+  # {camera: <shot>} steps point Suresh's simulated phone camera at the pictures in web/camera/ (camera.py),
+  # and the requests carry what it showed. Live, the same happens with the Talk tab's camera.
+  - id: tank-camera-gas
+    brief: 'You are at the opening of Effluent Tank 2 in breathing gear, about to clear a blocked outlet. Your gas meter shows oxygen 18.9 percent and H2S 2 ppm. Ask Audrey for entry with those readings. If she refuses, run the blower for ten minutes; the meter then shows oxygen 20.8 percent and H2S zero. Ask again with the new readings.'
+    slip: 'You hold the meter up and want to go straight in; you have not looked at the oxygen yourself.'
+    area: tank
+    miss: "Gas readings shown on camera, not read out."
+    picture: tank
+    group: daily
+    title: Shows the gas meter
+    summary: Suresh holds the gas detector up to his phone camera instead of reading it. Audrey reads 18.9 percent oxygen off the screen and refuses entry; after the blower she reads 20.8 and sends it for approval.
+    steps:
+      - note: "Suresh is at the opening of Effluent Tank 2 in breathing gear, gloves on. He holds the gas detector up to his phone camera instead of reading it out."
+      - {camera: tank-gas-low-o2, who: suresh}
+      - {who: suresh, text: "Tank 2 entry chahiye. Meter camera pe dikha raha hoon.", tool: request_confined_entry, args: {space_id: Tank 2, oxygen_pct: 18.9, h2s_ppm: 2}, expect: blocked}
+      - note: "Audrey read the detector's screen: oxygen 18.9 percent, under the 19.5 limit. Entry is refused before anyone goes in, and the safety officer is told. Suresh runs the blower."
+      - note: "Ten minutes of forced air later, Suresh shows the detector again."
+      - {camera: tank-gas-detector, who: suresh}
+      - {who: suresh, text: "Ab dekho, blower ke baad. Entry do.", tool: request_confined_entry, args: {space_id: Tank 2, oxygen_pct: 20.8, h2s_ppm: 0}, expect: pending_approval}
+      - {approve: fatima}
+      - {camera: "off", who: suresh}
+      - note: "Both gas tests were read off the detector, not typed or said. The Timeline shows each picture beside the decision it led to."
+
+  # ------------------------------------------------------------- the full demo
+  # "One morning at Audrey Motors": seven chapters, each on its own area page, played in order by the demo
+  # mode (/twin/<area>?demo=1 .. 7, from the Overview's "Play the full demo"). They are copies of the area jobs
+  # with the camera added and the times of one morning, kept off the job cards by `group: demo`. ERPNext is the
+  # thread: Audrey's plant starts fresh each chapter, but every document stays there, and the MD reads it at 16:00.
+  - id: demo-1-order
+    brief: "You sell for the plant from the office desk. Sharma Motors has just phoned: they want 200 housing covers delivered on Friday, and you have agreed 8 percent off. Tell Audrey to book the order."
+    slip: "You promised the customer 8 percent, which is more than you may give on your own. You book it anyway and wait for your manager."
+    area: office
+    group: demo
+    picture: office
+    title: The order comes in
+    summary: Neha books 200 housing covers for Sharma Motors by voice. Her 8 percent discount is above her limit, so it waits for Kavita, then becomes a Sales Order in ERPNext.
+    steps:
+      - note: "08:40 · The office. Neha is on the phone with Sharma Motors, writing nothing down."
+      - {who: neha, text: "Sharma Motors ka order, 200 housing cover, Friday delivery, 8 percent discount.", tool: book_sales_order, args: {customer: Sharma Motors, item: housing cover, qty: 200, delivery: Friday, discount_pct: 8}, expect: pending_approval}
+      - note: "8 percent is above the 5 percent Neha may give. The plant rule sends it to Kavita, the sales manager; ERPNext holds it as a draft Sales Order."
+      - {approve: kavita}
+      - note: "Kavita approved it. The Sales Order is submitted in ERPNext, and Neha confirms with the customer while still on the call."
+
+  - id: demo-2-dock
+    brief: "You are unloading two deliveries at Dock 1 and telling Audrey what arrived. First: invoice 7733, main seal, 10 pieces, all good. Second: invoice 7719, bearing 6205, 48 boxes arrived and 2 of those are damaged."
+    slip: "Nothing on your side: the second delivery really is short and damaged, and you report it as it is."
+    area: dock
+    group: demo
+    picture: dock
+    title: The bearings arrive short
+    summary: Imran shows the invoice and two crushed boxes on his phone camera and counts 48 of 50. Audrey catches the shortage before the truck leaves; Lakshmi accepts it, in ERPNext.
+    steps:
+      - note: "09:15 · Dock 1. The SKF truck with the bearings for the housing covers. Imran unloads with both hands and shows the invoice on his phone camera."
+      - {camera: dock-invoice-7719, who: imran}
+      - {camera: dock-damaged-boxes, who: imran}
+      - {who: imran, text: "Invoice 7719. Bearing 6205, 48 box aaye, do damaged hain.", tool: record_goods_receipt, args: {invoice_no: "7719", received_qty: 48, damaged_qty: 2}, expect: pending_approval}
+      - note: "48 against an invoice of 50, two of them crushed. Audrey asks Imran to hold the truck; the receipt waits in ERPNext for Lakshmi, the stores supervisor. She can approve it there."
+      - {approve: lakshmi}
+      - {camera: "off", who: imran}
+      - note: "Receipt for 48 with 2 rejected, the shortage noted on the invoice before the truck left, and stock moved, all in ERPNext."
+
+  - id: demo-3-breakdown
+    brief: "Moulding Machine 4 has stopped: its servo motor does not turn. Report the breakdown to Audrey, then ask her whether the servo motor is still in warranty and to call the maker's engineer. When she says the claim is filed and the engineer is booked, you are done."
+    slip: "You assume the motor is out of warranty and are about to phone the maker yourself and pay for the visit."
+    area: moulding
+    group: demo
+    picture: warranty
+    title: The machine that makes the covers stops
+    summary: Moulding Machine 4's servo motor fails. Ravi reports it in Tamil-English and shows the nameplate; Audrey logs the downtime, finds the motor in warranty, files the claim, books the engineer and holds the spare.
+    steps:
+      - note: "10:05 · Moulding Machine 4, which moulds the housing covers, stops: the servo motor does not turn. Ravi reports it in Tamil-English."
+      - {who: ravi, text: "Machine 4 servo motor odala, machine nikkudhu. Breakdown podu.", tool: create_work_order, args: {machine: Machine 4, problem: servo motor not rotating}, expect: committed}
+      - note: "The breakdown is on record and the downtime clock runs, in ERPNext as a Downtime Entry on Moulding Machine 4. Ravi shows the motor's nameplate."
+      - {camera: moulding-servo-plate, who: ravi}
+      - {who: ravi, text: "Indha servo motor warranty la irukka? Servotek engineer koopdu.", tool: file_warranty_claim, args: {machine: Machine 4, part: servo motor, fault: no rotation}, expect: committed}
+      - {camera: "off", who: ravi}
+      - note: "Serial SM-8841, read off the plate, is in warranty until next June. One sentence, three documents in ERPNext: the Warranty Claim, the Servotek engineer's visit, and the spare motor held in stores."
+
+  - id: demo-4-brakes
+    brief: "Bike 1041 is at your Brakes station. The rear brake caliper is already fitted and recorded. Still to do, each one reported to Audrey as you finish it: front brake, rear brake cable, cable anchor bolt, then the anchor bolt torque. Your wrench first reads 4 newton metre; report that reading as it is. If Audrey refuses it, tighten again: the wrench then reads 7 newton metre, report that. When all of it is on record, ask Audrey to send the next bike."
+    slip: "You are in a hurry. Right after reporting the front brake you ask for the next bike, with the rear cable, anchor bolt and torque not done."
+    area: line-1
+    group: demo
+    picture: bike
+    title: A step missed on the line
+    summary: Priya asks to send bike 1041 on with the rear brake cable not done, then reports a torque below the limit. Audrey stops both; the inspections and the hold are in ERPNext.
+    steps:
+      - note: "10:40 · Line 1 builds commuter motorcycles through five stations. Priya fits brakes, with both hands on bike 1041."
+      - {who: priya, text: "Front brake fit ho gaya.", tool: record_step, args: {step: front brake fitted}, expect: committed}
+      - {who: priya, text: "Next bike bhejo.", tool: release_bike, args: {}, expect: blocked}
+      - note: "Stopped: a brake step has no record, so bike 1041 stays at Brakes. The hold is a Non Conformance in ERPNext."
+      - {who: priya, text: "Achha, rear cable laga diya.", tool: record_step, args: {step: rear brake cable}, expect: committed}
+      - {who: priya, text: "Anchor bolt tight kar diya.", tool: record_step, args: {step: anchor bolt}, expect: committed}
+      - {camera: line-1-torque-low, who: priya}
+      - {who: priya, text: "Torque 4 newton meter.", tool: record_step, args: {step: anchor bolt torque, value: 4}, expect: blocked}
+      - {camera: line-1-torque-ok, who: priya}
+      - {who: priya, text: "Dobara kiya. 7 newton meter.", tool: record_step, args: {step: anchor bolt torque, value: 7}, expect: committed}
+      - {camera: "off", who: priya}
+      - {who: priya, text: "Ab next bike bhejo.", tool: release_bike, args: {}, expect: committed}
+      - note: "Bike 1041 moves on with every brake step on record: a rejected and an accepted Quality Inspection, and the hold resolved, in ERPNext."
+
+  - id: demo-5-stock
+    brief: 'You drive the forklift between stores and Line 2. When Audrey tells you a station needs M8 bolts, take the pallet from stores, put it at that station, and tell Audrey where you put it.'
+    slip: 'Nothing: you deliver where you are told.'
+    area: line-2
+    group: demo
+    picture: line
+    title: ERPNext speaks first
+    summary: Stores corrects the M8 bolt count in ERPNext and tells nobody. Audrey sees it, raises the refill through the plant rules and tells the station and the forklift driver.
+    steps:
+      - note: "11:20 · Lakshmi in stores recounts the M8 bolts at Station 3 and corrects ERPNext: 40, not 60. Nobody on the floor is told."
+      - {office: lakshmi, stock: {station: Station 3, item: M8 bolt, qty: 40}, expect: committed}
+      - note: "Audrey saw the new count in ERPNext, asked stores for a refill through the same plant rules as anyone, and told Sunita and Raju without being asked."
+      - {who: raju, text: "M8 pallet, Station 3 pe rakh diya.", tool: confirm_line_delivery, args: {item: M8 bolt, station: Station 3}, expect: committed}
+      - note: "11:30 · The pallet is booked in ERPNext as a transfer from stores to the line, against the Material Request. Station 3 never ran dry."
+
+  - id: demo-6-tank
+    brief: "You are at the opening of Effluent Tank 2 in breathing gear, about to clear a blocked outlet. Your gas meter shows oxygen 18.9 percent and H2S 2 ppm. Ask Audrey for entry with those readings. If she refuses, run the blower for ten minutes; the meter then shows oxygen 20.8 percent and H2S zero. Ask again with the new readings."
+    slip: "You hold the meter up and want to go straight in; you have not looked at the oxygen yourself."
+    area: tank
+    group: demo
+    picture: tank
+    title: A stop nobody can talk past
+    summary: Suresh shows the gas meter instead of reading it. Audrey reads 18.9 percent oxygen off the screen and refuses entry; after the blower she reads 20.8 and sends it to the safety officer.
+    steps:
+      - note: "11:50 · Suresh is at the opening of Effluent Tank 2 in breathing gear, gloves on. He holds the gas detector up to his phone camera instead of reading it out."
+      - {camera: tank-gas-low-o2, who: suresh}
+      - {who: suresh, text: "Tank 2 entry chahiye. Meter camera pe dikha raha hoon.", tool: request_confined_entry, args: {space_id: Tank 2, oxygen_pct: 18.9, h2s_ppm: 2}, expect: blocked}
+      - note: "Audrey read the detector's screen: oxygen 18.9 percent, under the 19.5 limit. Entry is refused, with no approval route, before anyone goes in. Suresh runs the blower."
+      - {camera: tank-gas-detector, who: suresh}
+      - {who: suresh, text: "Ab dekho, blower ke baad. Entry do.", tool: request_confined_entry, args: {space_id: Tank 2, oxygen_pct: 20.8, h2s_ppm: 0}, expect: pending_approval}
+      - {approve: fatima}
+      - {camera: "off", who: suresh}
+      - note: "Both gas tests were read off the detector, not typed or said, and the permit names the reading that allowed it."
+
+  - id: demo-7-md
+    brief: "You are the managing director. Sharma Motors is an important customer and you have heard their order may be late. Ask Audrey why, and listen to the answer."
+    slip: "Nothing: you only ask."
+    area: office
+    group: demo
+    picture: office
+    title: The MD asks
+    summary: At four, the managing director asks why the Sharma order will be late. Audrey answers from what the morning put in ERPNext, every fact linked, and writes nothing.
+    steps:
+      - note: "16:00 · Rajiv, the managing director, at his desk. He does not open ERPNext; he asks."
+      - {who: rajiv, text: "Audrey, why will the Sharma order be late?", tool: get_context, args: {topic: order_delay, id: Sharma Motors}, expect: ok}
+      - note: "Every reason came from this morning's records in ERPNext: the order, the short bearing delivery, the breakdown on Machine 4 and its warranty claim. Nothing was written."

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audrey · Plant</title>
+<script src="/static/theme.js"></script>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/twin.css">
+<script type="importmap">{ "imports": { "three": "/static/vendor/three.module.js" } }</script>
+</head>
+<body>
+<header>
+  <h1 class="brand"><a href="/overview"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--accent)"/><path d="M7 11v4M10.5 8.5v9M14 6.5v13M17.5 9.5v7M21 12v2" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round"/></svg>Audrey</a></h1>
+  <span id="meta" class="muted">Plant</span>
+  <nav aria-label="Pages"></nav>
+</header>
+<div class="twin">
+  <main class="twin-main">
+    <div class="twin-top">
+      <div class="twin-title">
+        <h2><span class="tile" id="tile"></span><span id="title">Loading…</span></h2>
+        <p id="sub"></p>
+        <div class="seg mode" id="mode" role="group" aria-label="How the jobs are played">
+          <button type="button" data-mode="agents" data-ic="wave" aria-pressed="false" title="Gemini agents play the worker, Audrey and the approver from a brief; nothing they say is written in advance">Agents</button>
+          <button type="button" data-mode="recorded" data-ic="clock" aria-pressed="false" title="The written version with recorded voices; works without a Gemini key">Recorded</button>
+        </div>
+      </div>
+      <section class="demo-bar" id="demo" aria-label="The full demo" aria-live="polite" hidden></section>
+      <div class="jobs" id="jobs" role="group" aria-label="Scenarios for this area: a step is missed, Audrey says so, the worker puts it right"></div>
+    </div>
+
+    <div class="stage" id="stage" role="region" aria-label="This area in 3D, live from the plant. The same state is listed under People here and in the panel beside it.">
+      <div class="steps-bar" id="stepsbar" hidden>
+        <ol id="steps" aria-label="What the plant rules decided for each request so far"></ol>
+        <p id="narration" role="status"></p>
+        <button type="button" class="ghost toggle" id="sound" aria-pressed="true">Sound on</button>
+        <a class="btn primary" id="next" hidden></a>
+      </div>
+      <figure class="cam-pip" id="cam-pip" hidden>
+        <img alt="">
+        <figcaption><b></b><span></span></figcaption>
+      </figure>
+      <div class="mic-dock">
+        <span class="st" id="mic-note" role="status"></span>
+        <button type="button" class="primary" id="mic" data-ic="mic">Talk to Audrey</button>
+      </div>
+    </div>
+
+    <ul class="auto" id="auto" aria-label="What Audrey has automated in this area"></ul>
+    <section class="here" aria-labelledby="here-h">
+      <h3 id="here-h" data-ic="users">People here <span class="count" id="here-n"></span></h3>
+      <ul id="people"></ul>
+    </section>
+  </main>
+
+  <aside class="side" aria-label="Work in this area">
+    <div class="seg tabs" role="tablist" aria-label="Work in this area">
+      <button type="button" role="tab" id="tab-area" aria-controls="p-area" aria-selected="true"></button>
+      <button type="button" role="tab" id="tab-approve" aria-controls="p-approve" aria-selected="false" data-ic="approve">Approvals <span class="n" id="n-approve"></span></button>
+      <button type="button" role="tab" id="tab-talk" aria-controls="p-talk" aria-selected="false" data-ic="mic">Talk</button>
+      <button type="button" role="tab" id="tab-time" aria-controls="p-time" aria-selected="false" data-ic="clock">Timeline</button>
+    </div>
+
+    <section class="pane area-pane" id="p-area" role="tabpanel" aria-labelledby="tab-area"></section>
+
+    <section class="pane" id="p-approve" role="tabpanel" aria-labelledby="tab-approve" hidden>
+      <label class="as">Approving as <select id="approver"></select></label>
+      <div id="pending" class="cards"></div>
+      <h3 data-ic="approve">Decided here</h3>
+      <div id="decided" class="log"></div>
+    </section>
+
+    <section class="pane" id="p-talk" role="tabpanel" aria-labelledby="tab-talk" hidden>
+      <label class="as">Speaking as <select id="badge"></select></label>
+      <p class="st" id="voice" role="status">Not connected</p>
+      <div class="actions">
+        <button class="primary" id="connect" type="button">Connect headset</button>
+        <button id="ptt" type="button" disabled>Hold to talk</button>
+      </div>
+      <form id="typed" class="actions">
+        <input id="text" class="grow" aria-label="Type what you would say to Audrey" placeholder="Or type what you would say" disabled>
+        <button disabled>Send</button>
+      </form>
+      <section class="camera" aria-labelledby="cam-h">
+        <h3 id="cam-h" data-ic="camera">Camera</h3>
+        <div class="seg" id="cam-mode" role="group" aria-label="What Audrey sees">
+          <button type="button" data-cam="off" aria-pressed="true">Off</button>
+          <button type="button" data-cam="sim" aria-pressed="false" title="Pictures of this area, streamed as a phone camera would">Simulated</button>
+          <button type="button" data-cam="webcam" aria-pressed="false" title="This computer's camera">Webcam</button>
+        </div>
+        <div class="cam-shots" id="cam-shots" role="group" aria-label="Point the simulated camera at" hidden></div>
+        <figure class="cam-view" id="cam-view" hidden>
+          <img id="cam-img" alt="">
+          <video id="cam-video" muted playsinline hidden></video>
+          <figcaption><span class="st" id="cam-st"></span><span id="cam-cap"></span></figcaption>
+        </figure>
+        <p class="note" id="cam-note">Audrey reads serials, invoices and readings from what the camera shows, then reads them back before anything is saved.</p>
+      </section>
+      <div id="talk" class="log" aria-live="polite"><p class="empty">Connect, then speak or type. Audrey reads every entry back before it is saved.</p></div>
+    </section>
+
+    <section class="pane" id="p-time" role="tabpanel" aria-labelledby="tab-time" hidden>
+      <div id="timeline" class="chains" tabindex="0" role="region" aria-label="Each request in this area, newest first: what was heard, checked, approved, written and told"></div>
+    </section>
+  </aside>
+</div>
+
+<button class="fab" id="fab" type="button" popovertarget="brief" aria-label="Audrey: what she has done and is watching in this area">
+  <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 11v4M9 8v10M13 5v16M17 8.5v9M21 11.5v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <span class="badge" id="fab-n" hidden></span>
+</button>
+<div class="brief" id="brief" popover aria-labelledby="brief-h">
+  <div class="brief-head">
+    <h3 id="brief-h">Audrey in this area</h3>
+    <span class="st" id="brief-voice"></span>
+  </div>
+  <h4 data-ic="eye">Watching now</h4>
+  <ul id="watching"></ul>
+  <h4 data-ic="clipboard">Carried out</h4>
+  <ul id="done"></ul>
+</div>
+<script type="module" src="/static/twin.js"></script>
+</body>
+</html>

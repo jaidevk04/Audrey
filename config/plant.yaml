@@ -1,0 +1,151 @@
+# Seed for the mock systems of record (MES, CMMS, ERP/stores, EHS, roster).
+# In a plant these come from connectors; in the demo they are loaded from here.
+
+people:
+  kumar:   {name: Kumar,   role: maintenance_technician, language: Hindi-English, station: M4}
+  ravi:    {name: Ravi,    role: setter,                 language: Tamil-English, station: M6}
+  suresh:  {name: Suresh,  role: confined_space_entrant, language: Hindi-English, station: TANK-2}
+  imran:   {name: Imran,   role: dock_loader,            language: Hindi-English, station: DOCK-1}
+  deepa:   {name: Deepa,   role: inspection_technician,  language: Tamil-English, station: PUMP-HOUSE}
+  meena:   {name: Meena,   role: maintenance_supervisor, language: English}
+  arjun:   {name: Arjun,   role: production_supervisor,  language: Hindi-English}
+  fatima:  {name: Fatima,  role: safety_officer,         language: English}
+  lakshmi: {name: Lakshmi, role: stores_supervisor,      language: Tamil-English}
+  vikram:  {name: Vikram,  role: maintenance_manager,    language: English}
+  anil:    {name: Anil,    role: maintenance_planner,    language: Hindi-English}
+  asha:    {name: Asha,    role: frame_fitter,           language: Hindi-English, station: L1-S1}
+  manoj:   {name: Manoj,   role: wheel_fitter,           language: Hindi-English, station: L1-S2}
+  priya:   {name: Priya,   role: brake_fitter,           language: Hindi-English, station: L1-S3}
+  farhan:  {name: Farhan,  role: drivetrain_fitter,      language: Hindi-English, station: L1-S4}
+  geeta:   {name: Geeta,   role: final_inspector,        language: Hindi-English, station: L1-S5}
+  sunita:  {name: Sunita,  role: station_operator,       language: Hindi-English, station: ST-3}
+  rohit:   {name: Rohit,   role: line_team_leader,       language: Hindi-English}
+  raju:    {name: Raju,    role: forklift_driver,        language: Hindi-English, station: STORES}
+  nisha:   {name: Nisha,   role: production_planner,     language: English}
+  neha:    {name: Neha,    role: sales_executive,        language: Hindi-English, station: SALES-DESK}
+  kavita:  {name: Kavita,  role: sales_manager,          language: English}
+  rajiv:   {name: Rajiv,   role: managing_director,      language: English, station: MD-DESK}
+
+# Assembly stations on Line 2, with the parts kept line-side and the level that triggers a refill.
+line_stations:
+  ST-3: {name: Station 3, items: {m8 bolt: {qty: 60, min: 200, unit: piece}}}
+  ST-5: {name: Station 5, items: {gasket: {qty: 300, min: 100, unit: piece}}}
+
+# Production orders on the schedule (ERP). due is a time today.
+orders:
+  "7731": {machine_id: M4, part: housing cover, qty_left: 400, due: "08:00", mould: M-12}
+  "7740": {machine_id: M6, part: gear cover, qty_left: 0, due: "done", mould: M-07}
+
+# Past repairs (CMMS), for spotting repeat faults. Dates are relative to today.
+repair_history:
+  - {machine_id: M4, problem: hydraulic seal leak, days_ago: 48, part: main seal, lot: L-0423}
+  - {machine_id: M4, problem: hydraulic seal leak, days_ago: 21, part: main seal, lot: L-0423}
+
+machines:
+  M4:
+    name: Moulding Machine 4
+    line: Line 2
+    status: running
+    lockout_list:
+      - {id: electrical,        name: main electrical isolator, aliases: [electrical, electrical lock, main isolator, bijli]}
+      - {id: hydraulic_valve_2, name: hydraulic valve 2,        aliases: [hydraulic, hydraulic valve, valve 2, valve two]}
+      - {id: pneumatic,         name: pneumatic air line,       aliases: [pneumatic, air line, air, hawa]}
+  M6:
+    name: Moulding Machine 6
+    line: Line 2
+    status: idle
+    lockout_list:
+      - {id: electrical,        name: main electrical isolator, aliases: [electrical, electrical lock, main isolator]}
+      - {id: hydraulic_valve_1, name: hydraulic valve 1,        aliases: [hydraulic, hydraulic valve, valve 1, valve one]}
+  P1:  {name: Pump 1,  status: running, limits: {vibration: 4.5, temperature: 75}}
+  P2:  {name: Pump 2,  status: running, limits: {vibration: 4.5, temperature: 75}}
+  P3:  {name: Pump 3,  status: running, limits: {vibration: 4.5, temperature: 75}}
+  P4:  {name: Pump 4,  status: running, limits: {vibration: 4.5, temperature: 75}}
+  P5:  {name: Pump 5,  status: running, limits: {vibration: 4.5, temperature: 75}}
+  P6:  {name: Pump 6,  status: running, limits: {vibration: 4.5, temperature: 75}}
+  P7:  {name: Pump 7,  status: running, limits: {vibration: 4.5, temperature: 75}}
+  P8:  {name: Pump 8,  status: running, limits: {vibration: 4.5, temperature: 75}}
+  P9:  {name: Pump 9,  status: running, limits: {vibration: 4.5, temperature: 75}}
+  P10: {name: Pump 10, status: running, limits: {vibration: 4.5, temperature: 75}}
+
+# Parts fitted to machines, for warranty look-ups. Dates are relative to today.
+installed_parts:
+  - {machine_id: M4, part: servo motor, serial: SM-8841, maker: Servotek, installed_days_ago: 180, warranty_days: 365}
+  - {machine_id: M6, part: servo motor, serial: SM-7702, maker: Servotek, installed_days_ago: 367, warranty_days: 365}
+
+confined_spaces:
+  TANK-2:
+    name: Effluent Tank 2
+    limits: {oxygen_min: 19.5, oxygen_max: 23.5, h2s_max: 10}
+    check_in_minutes: 10
+
+invoices:
+  "7719": {po: "4500123", supplier: SKF Distributors, item: bearing 6205, unit: box, qty: 50}
+  "7733": {po: "4500131", supplier: Sealmax, item: main seal, unit: piece, qty: 10}
+
+stock:
+  bearing 6205: {qty: 120, unit: box}
+  main seal:    {qty: 2,   unit: piece}
+  servo motor:  {qty: 1,   unit: piece}
+  m8 bolt:      {qty: 900, unit: piece}
+  gasket:       {qty: 1200, unit: piece}
+
+inspection_rounds:
+  R-1:
+    name: Pump house round
+    technician: deepa
+    machines: [P1, P2, P3, P4, P5, P6, P7, P8, P9, P10]
+
+# Line 1 builds a commuter motorcycle. Every bike has a serial and passes five stations in order;
+# each station has a checklist, and a bike may only move on when every step there is recorded.
+# A step with `value` needs a spoken reading inside the range.
+bike_line:
+  name: Line 1 · commuter motorcycle
+  stations:
+    L1-S1:
+      name: Frame and fork
+      steps:
+        - {id: frame_serial, name: Frame serial checked, instruction: "Check the frame serial against the build sheet.", aliases: [frame serial, serial checked, frame]}
+        - {id: fork, name: Fork fitted, instruction: "Fit the fork.", aliases: [fork, fork fitted]}
+        - {id: headset, name: Steering head tightened, instruction: "Tighten the steering head.", aliases: [steering head, headset]}
+    L1-S2:
+      name: Wheels
+      steps:
+        - {id: front_wheel, name: Front wheel fitted, instruction: "Fit the front wheel.", aliases: [front wheel]}
+        - {id: rear_wheel, name: Rear wheel fitted, instruction: "Fit the rear wheel.", aliases: [rear wheel]}
+        - {id: tyre_pressure, name: Tyre pressure set, instruction: "Set both tyres to pressure.", aliases: [tyre pressure, tyres, pressure]}
+    L1-S3:
+      name: Brakes
+      steps:
+        - {id: front_brake, item: front brake, name: Front brake fitted, instruction: "Fit the front brake.", aliases: [front brake, front brake fitted, aage ka brake]}
+        - {id: rear_brake, item: rear brake caliper, name: Rear brake caliper fitted, instruction: "Fit the rear brake caliper.", aliases: [rear brake caliper, rear caliper, rear brake]}
+        - {id: rear_cable, item: rear brake cable, name: Rear brake cable fitted, instruction: "Fit the rear brake cable through the guide to the caliper.", aliases: [rear brake cable, rear cable, cable, peeche ka cable]}
+        - {id: anchor_bolt, item: cable anchor bolt, name: Rear cable anchor bolt tightened, instruction: "Tighten the rear cable anchor bolt on the caliper.", aliases: [anchor bolt, anchor bolt tightened, cable anchor bolt, bolt]}
+        - {id: anchor_torque, item: anchor bolt torque, name: Anchor bolt torque, instruction: "Torque the anchor bolt and tell me the reading.", aliases: [torque, anchor bolt torque, anchor torque], value: {unit: "N·m", min: 6, max: 8}}
+    L1-S4:
+      name: Chain and gears
+      steps:
+        - {id: chain, name: Drive chain fitted, instruction: "Fit the drive chain and set its slack.", aliases: [chain, drive chain, chain slack]}
+        - {id: gears, name: Gear shift set, instruction: "Set the gear shift and check every gear.", aliases: [gears, gear shift, gearbox]}
+    L1-S5:
+      name: Final check
+      steps:
+        - {id: brake_test, name: Brake test passed, instruction: "Do the brake test.", aliases: [brake test]}
+        - {id: label, name: Serial label fitted, instruction: "Fit the serial label.", aliases: [label, serial label]}
+  # bikes on the line now: station, and the steps already recorded at each station
+  bikes:
+    "1043": {station: L1-S1, done: {L1-S1: [frame_serial]}}
+    "1042": {station: L1-S2, done: {L1-S1: [frame_serial, fork, headset], L1-S2: [front_wheel, rear_wheel, tyre_pressure]}}
+    "1041": {station: L1-S3, done: {L1-S1: [frame_serial, fork, headset], L1-S2: [front_wheel, rear_wheel, tyre_pressure], L1-S3: [rear_brake]}}
+    "1040": {station: L1-S5, done: {L1-S1: [frame_serial, fork, headset], L1-S2: [front_wheel, rear_wheel, tyre_pressure], L1-S3: [front_brake, rear_brake, rear_cable, anchor_bolt, anchor_torque], L1-S4: [chain, gears], L1-S5: [brake_test]}}
+
+# The office (sales and planning desk): customers, and what they buy at list price (ERP).
+# `made_on` and `needs` say where a product is made and which bought-in part it waits for: the MD's
+# "why will this order be late?" follows them into the live ERPNext records.
+customers:
+  Sharma Motors:       {aliases: [sharma, sharma motor, sharma motors]}
+  Patel Auto Agencies: {aliases: [patel, patel auto, patel auto agency]}
+
+products:
+  housing cover: {unit: piece, price: 340, made_on: M4, needs: [bearing 6205], aliases: [housing covers, housing, cover, covers]}
+  motorcycle:    {unit: piece, price: 72000, aliases: [motorcycles, bike, bikes, cm-110, cm 110]}

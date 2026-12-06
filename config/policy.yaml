@@ -1,0 +1,335 @@
+# Plant rules. Gemini suggests the action; these rules decide whether it can be saved.
+#
+# tiers:   risk tier per entry kind (0 ask, 1 record, 2 change, 3 control).
+#          Tier 3 always needs a named approver who is not the speaker.
+# rules:   CEL expressions over `d` (the typed draft) and `f` (facts the gateway
+#          looked up in the plant systems). First matching `block` wins.
+#          effect: block            -> nothing is saved; `message` is spoken
+#                  require_approval -> saved only after `approver` role says yes
+#                  warn             -> saved; `message` is added to the read-back
+#          notify: roles told about it straight away.
+
+version: "2026-12-04.1"
+undo_seconds: 60
+
+tiers:
+  create_work_order:      {tier: 2, notify: [maintenance_supervisor]}
+  request_lockout_permit: {tier: 3, approver: maintenance_supervisor}
+  record_lock:            {tier: 1}
+  remove_lock:            {tier: 1}
+  verify_zero_energy:     {tier: 1}
+  request_restart:        {tier: 3, approver: production_supervisor}
+  request_confined_entry: {tier: 3, approver: safety_officer}
+  confined_check_in:      {tier: 1}
+  confined_exit:          {tier: 1}
+  record_goods_receipt:   {tier: 2, notify: [stores_supervisor]}
+  log_reading:            {tier: 1}
+  close_round:            {tier: 1}
+  file_warranty_claim:    {tier: 2, notify: [maintenance_manager]}
+  reserve_spares:         {tier: 2, notify: [stores_supervisor]}
+  request_line_pick:      {tier: 2}
+  confirm_line_delivery:  {tier: 2}
+  move_job:               {tier: 3, approver: production_planner}
+  record_step:            {tier: 1, readback: after}
+  release_bike:           {tier: 2, readback: after}
+  book_sales_order:       {tier: 2}
+
+rules:
+  # ---- A · Lockout during breakdown repair
+  - id: permit-already-open
+    kind: request_lockout_permit
+    when: "f.permit_open"
+    effect: block
+    message: "{machine} already has an open lockout permit."
+
+  - id: lock-needs-permit
+    safety: true
+    kind: record_lock
+    when: "!f.permit_open"
+    effect: block
+    message: "No lockout permit is open on {machine}. Ask for the permit first."
+
+  - id: lock-not-on-list
+    kind: record_lock
+    when: "f.permit_open && !f.point_on_list"
+    effect: block
+    message: "'{energy_point}' is not on the lockout list for {machine}. The list is: {required_names}. Which one did you lock?"
+
+  - id: lock-already-on
+    kind: record_lock
+    when: "f.point_on_list && f.already_locked"
+    effect: block
+    message: "{point_name} is already locked on {machine}."
+
+  - id: unlock-not-locked
+    kind: remove_lock
+    when: "!f.already_locked"
+    effect: block
+    message: "No lock is recorded for '{energy_point}' on {machine}."
+
+  - id: zero-energy-missing-lock
+    safety: true
+    kind: verify_zero_energy
+    when: "!f.permit_open || size(f.missing) > 0"
+    effect: block
+    notify: [maintenance_supervisor]
+    message: "Stop. Not safe yet: the {missing_names} is still live. It is not locked on {machine}."
+
+  - id: restart-with-lock-on
+    safety: true
+    kind: request_restart
+    when: "size(f.locks_on) > 0"
+    effect: block
+    notify: [maintenance_supervisor]
+    message: "Restart refused. {locks_on_names} still locked on {machine}. Every lock must come off first."
+
+  # ---- B · Confined-space entry permit
+  - id: unknown-space
+    kind: request_confined_entry
+    when: "!f.space_known"
+    effect: block
+    message: "I don't know the confined space '{space_id}'."
+
+  - id: oxygen-out-of-limits
+    safety: true
+    kind: request_confined_entry
+    when: "f.space_known && (d.oxygen_pct < f.oxygen_min || d.oxygen_pct > f.oxygen_max)"
+    effect: block
+    notify: [safety_officer]
+    message: "Do not enter. Oxygen {oxygen_pct} percent is outside the limit of {oxygen_min} to {oxygen_max}. The safety officer has been called."
+
+  - id: h2s-over-limit
+    safety: true
+    kind: request_confined_entry
+    when: "f.space_known && d.h2s_ppm > f.h2s_max"
+    effect: block
+    notify: [safety_officer]
+    message: "Do not enter. H2S {h2s_ppm} ppm is above the limit of {h2s_max}. The safety officer has been called."
+
+  - id: checkin-needs-entry
+    kind: confined_check_in
+    when: "!f.entry_open"
+    effect: block
+    message: "No open entry permit for {space_id}."
+
+  - id: exit-needs-entry
+    kind: confined_exit
+    when: "!f.entry_open"
+    effect: block
+    message: "No open entry permit for {space_id}."
+
+  # ---- D · Goods receipt at the unloading dock
+  - id: invoice-unknown
+    kind: record_goods_receipt
+    when: "!f.invoice_known"
+    effect: block
+    message: "I can't find invoice {invoice_no}. Please read the invoice number again."
+
+  - id: invoice-already-received
+    kind: record_goods_receipt
+    when: "f.invoice_known && f.already_received"
+    effect: block
+    message: "Invoice {invoice_no} already has a goods receipt, {existing_grn}."
+
+  - id: more-than-invoiced
+    kind: record_goods_receipt
+    when: "f.invoice_known && d.received_qty > f.invoiced_qty"
+    effect: block
+    message: "{received_qty} is more than the {invoiced_qty} on invoice {invoice_no}. Please count again."
+
+  - id: short-or-damaged-delivery
+    kind: record_goods_receipt
+    when: "f.invoice_known && (d.received_qty < f.invoiced_qty || d.damaged_qty > 0)"
+    effect: require_approval
+    approver: stores_supervisor
+    message: "Invoice {invoice_no} says {invoiced_qty}: short by {shortage}, {damaged_qty} damaged. Keep the truck until the stores supervisor accepts."
+
+  # ---- F · Maintenance inspection round
+  - id: reading-no-round
+    kind: log_reading
+    when: "!f.round_open || !f.on_route"
+    effect: block
+    message: "{machine} is not on your open inspection round."
+
+  - id: reading-above-limit
+    kind: log_reading
+    when: "f.on_route && f.abnormal"
+    effect: warn
+    message: "{value} is above the limit of {limit}; a work order will be raised."
+
+  - id: round-has-skipped-machines
+    kind: close_round
+    when: "!f.round_open || size(f.skipped) > 0"
+    effect: block
+    message: "The round can't be closed. Not done yet: {skipped_names}."
+
+  # ---- G · Failed part: service visit and warranty claim
+  - id: part-unknown
+    kind: file_warranty_claim
+    when: "!f.part_known"
+    effect: block
+    message: "I can't find a '{part}' fitted on {machine}."
+
+  - id: out-of-warranty
+    kind: file_warranty_claim
+    when: "f.part_known && !f.in_warranty"
+    effect: require_approval
+    approver: maintenance_manager
+    message: "{part} {serial} is {days_out} days out of warranty, so no claim is filed. A paid service visit needs the maintenance manager's approval."
+
+  # ---- Spares, line-side stock and the schedule
+  - id: spare-unknown
+    kind: reserve_spares
+    when: "!f.item_known"
+    effect: block
+    message: "Stores has no part called '{item}'. Which part do you need?"
+
+  - id: spare-not-enough
+    kind: reserve_spares
+    when: "f.item_known && d.qty > f.free"
+    effect: block
+    notify: [stores_supervisor]
+    message: "Only {free} {item} free in stores, not {qty}. The stores supervisor has been told."
+
+  - id: pick-unknown-station
+    kind: request_line_pick
+    when: "!f.station_known || !f.item_known"
+    effect: block
+    message: "I can't find {item} at '{station}'. Which station and part?"
+
+  - id: pick-already-open
+    kind: request_line_pick
+    when: "f.station_known && f.already_open"
+    effect: block
+    message: "Pick {open_pick} for {item} to {station} is already on its way."
+
+  - id: pick-stores-short
+    kind: request_line_pick
+    when: "f.station_known && f.item_known && !f.already_open && f.qty > f.stores_free"
+    effect: block
+    notify: [stores_supervisor]
+    message: "Stores has only {stores_free} {item} free, not {qty}. The stores supervisor has been told."
+
+  - id: delivery-no-pick
+    kind: confirm_line_delivery
+    when: "!f.pick_open"
+    effect: block
+    message: "There is no open pick for {item}. Where did this pallet come from?"
+
+  - id: delivery-wrong-station
+    kind: confirm_line_delivery
+    when: "f.pick_open && !f.right_station"
+    effect: block
+    message: "Stop. This pallet is for {pick_station}, not {station}. Please take it to {pick_station}."
+
+  - id: order-unknown
+    kind: move_job
+    when: "!f.order_known || !f.to_known"
+    effect: block
+    message: "I can't find order {order_no} or machine '{to_machine}'."
+
+  - id: order-same-machine
+    kind: move_job
+    when: "f.order_known && f.same_machine"
+    effect: block
+    message: "Order {order_no} is already on {to_machine}."
+
+  - id: order-target-unavailable
+    kind: move_job
+    when: "f.order_known && f.to_known && !f.same_machine && !f.target_free"
+    effect: block
+    message: "{to_machine} can't take it: it is {target_status}{target_locked_text}. Pick another machine."
+
+  # ---- Bike line 1: checklist steps and release
+  - id: no-bike-here
+    kind: record_step
+    when: "!f.bike_here"
+    effect: block
+    message: "There is no bike at {station} right now."
+
+  - id: step-unknown
+    kind: record_step
+    when: "f.bike_here && !f.step_known"
+    effect: block
+    message: "{station} has no step called '{step}'. The steps are: {step_names}."
+
+  - id: step-already-recorded
+    kind: record_step
+    when: "f.bike_here && f.step_known && f.already_done"
+    effect: block
+    message: "{step_name} is already recorded on bike {bike}."
+
+  - id: reading-missing
+    kind: record_step
+    when: "f.bike_here && f.step_known && !f.already_done && f.needs_value && !f.has_value"
+    effect: block
+    message: "Say the {step_item} reading in {unit}. It must be {min_txt} to {max_txt}."
+
+  - id: torque-too-low
+    kind: record_step
+    when: "f.bike_here && f.step_known && !f.already_done && f.needs_value && f.has_value && f.value_num < f.min"
+    effect: block
+    message: "Too low: {value_txt} {unit}. The {step_item} must be {min_txt} to {max_txt} {unit}. Tighten it again and tell me the reading."
+
+  - id: torque-too-high
+    kind: record_step
+    when: "f.bike_here && f.step_known && !f.already_done && f.needs_value && f.has_value && f.value_num > f.max"
+    effect: block
+    message: "Too high: {value_txt} {unit}. The {step_item} must be {min_txt} to {max_txt} {unit}. Loosen it, torque again and tell me the reading."
+
+  - id: release-no-bike
+    kind: release_bike
+    when: "!f.bike_here"
+    effect: block
+    message: "There is no bike at {station} to send on."
+
+  - id: release-steps-missing
+    kind: release_bike
+    when: "f.bike_here && size(f.missing) > 0"
+    effect: block
+    on_block: hold
+    message: "Stop. Bike {bike} stays at {station}: {first_missing} not recorded{more}. {next_instruction}"
+
+  - id: release-next-station-busy
+    kind: release_bike
+    when: "f.bike_here && size(f.missing) == 0 && f.next_busy"
+    effect: block
+    message: "{next_station} still has bike {next_bike}. Bike {bike} waits here until it moves."
+
+  # ---- Office: a sales order by voice (the sales desk)
+  - id: so-unknown-customer
+    kind: book_sales_order
+    when: "!f.customer_known"
+    effect: block
+    message: "I can't find a customer called '{customer}' in the business system, so nothing was booked. Which customer is it?"
+
+  - id: so-unknown-item
+    kind: book_sales_order
+    when: "f.customer_known && !f.item_known"
+    effect: block
+    message: "'{item}' is not on our price list, so nothing was booked. Which item?"
+
+  - id: so-quantity
+    kind: book_sales_order
+    when: "d.qty <= 0"
+    effect: block
+    message: "The quantity must be more than zero."
+
+  - id: so-delivery-past
+    kind: book_sales_order
+    when: "f.days_ahead < 0"
+    effect: block
+    message: "{delivery_day} has already gone. Which delivery date?"
+
+  - id: so-discount-cap
+    kind: book_sales_order
+    when: "d.discount_pct > 15.0"
+    effect: block
+    message: "A discount of {discount_txt} percent is more than can be given by voice (15 percent at most). Ask the sales manager directly."
+
+  - id: so-discount-approval
+    kind: book_sales_order
+    when: "d.discount_pct > 5.0 && d.discount_pct <= 15.0"
+    effect: require_approval
+    approver: sales_manager
+    message: "A discount of {discount_txt} percent is above the 5 percent a salesperson may give; the sales manager must approve it."

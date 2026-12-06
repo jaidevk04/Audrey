@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "audrey"
+version = "0.1.0"
+description = "Audrey: a voice co-worker that listens and gets work done on the factory floor"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=3,<4",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7,<3",
+    "pyyaml>=6",
+    "cel-python>=0.2",
+    "python-dotenv>=1,<2",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "imageio-ffmpeg>=0.5", "pillow>=10"]   # imageio-ffmpeg: ffmpeg for scripts/make_replay.py
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/audrey"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,36 @@
+/* Overview: page parts on top of style.css (tokens, buttons, status words, panels). */
+
+.lede { margin: 0; color: var(--muted); max-width: 70ch; font-size: .9375rem; }
+.page-title { display: grid; gap: var(--s1); }
+.page-title h2 { margin: 0; font-size: 1.5rem; line-height: 1.25; font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
+.back { font-size: .875rem; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; width: fit-content; }
+.back .ic { transform: scaleX(-1); }
+
+
+
+/* conversation: worker on the left, Audrey on the right in the accent tint */
+.talk { display: grid; gap: var(--s2); align-content: start; max-height: 560px; overflow: auto; overscroll-behavior: contain; padding-right: 2px; }
+.say { max-width: 88%; padding: var(--s2) var(--s3); border-radius: 12px; font-size: .9375rem; line-height: 1.45; overflow-wrap: anywhere; }
+.say small { display: block; font-size: .75rem; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+.say.worker { justify-self: start; background: var(--panel); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.say.audrey { justify-self: end; background: color-mix(in srgb, var(--accent) 9%, var(--card)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); border-bottom-right-radius: 4px; }
+.say.audrey[data-tone="stop"] { background: color-mix(in srgb, var(--stop) 9%, var(--card)); border-color: color-mix(in srgb, var(--stop) 40%, var(--line)); }
+.say.latest { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.say.audrey[data-tone="stop"].latest { box-shadow: 0 0 0 3px color-mix(in srgb, var(--stop) 20%, transparent); }
+
+.voice { display: flex; align-items: center; gap: var(--s2); font-size: .875rem; color: var(--muted); margin-bottom: var(--s3); min-height: 24px; }
+.voice .bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 14px; }
+.voice .bars i { width: 3px; height: 4px; background: currentColor; border-radius: 2px; }
+.voice[data-state="listening"] { color: var(--wait); } .voice[data-state="speaking"] { color: var(--accent); } .voice[data-state="thinking"] { color: var(--ink); }
+.voice[data-state="listening"] .bars i, .voice[data-state="speaking"] .bars i { animation: bar .9s ease-in-out infinite; }
+.voice .bars i:nth-child(2) { animation-delay: .15s; } .voice .bars i:nth-child(3) { animation-delay: .3s; }
+@keyframes bar { 50% { height: 14px; } }
+
+/* control bar */
+.controls { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.controls button { display: inline-flex; align-items: center; gap: 6px; }
+.controls .grow { flex: 1; }
+.progress { font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.live-link { font-size: .875rem; display: inline-flex; align-items: center; gap: 6px; }
+
+@media (prefers-reduced-motion: reduce) { .voice .bars i { animation: none !important; } }

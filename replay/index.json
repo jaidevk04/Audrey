@@ -1,0 +1,1955 @@
+{
+ "1c10808ce38ae9b0": {
+  "spoken": "Next bike bhejo.",
+  "audio": "audio/1c10808ce38ae9b0.mp3",
+  "seconds": 1.27,
+  "who": "worker",
+  "speaker": "priya",
+  "english": "Next bike bhejo.",
+  "story": "bike-brake-miss"
+ },
+ "1232b31e12e8cc1f": {
+  "spoken": "Achha, rear cable laga diya.",
+  "audio": "audio/1232b31e12e8cc1f.mp3",
+  "seconds": 2.39,
+  "who": "worker",
+  "speaker": "priya",
+  "english": "Achha, rear cable laga diya.",
+  "story": "bike-brake-miss"
+ },
+ "74ffd69cd7e7be5d": {
+  "spoken": "Front brake fit ho gaya.",
+  "audio": "audio/74ffd69cd7e7be5d.mp3",
+  "seconds": 1.83,
+  "who": "worker",
+  "speaker": "priya",
+  "english": "Front brake fit ho gaya.",
+  "story": "bike-brake-miss"
+ },
+ "384fb8c3ccb68faa": {
+  "spoken": "Torque 4 newton meter.",
+  "audio": "audio/384fb8c3ccb68faa.mp3",
+  "seconds": 2.59,
+  "who": "worker",
+  "speaker": "priya",
+  "english": "Torque 4 newton meter.",
+  "story": "bike-brake-miss"
+ },
+ "7ddb9f89f7cada98": {
+  "spoken": "Anchor bolt tight kar diya.",
+  "audio": "audio/7ddb9f89f7cada98.mp3",
+  "seconds": 2.16,
+  "who": "worker",
+  "speaker": "priya",
+  "english": "Anchor bolt tight kar diya.",
+  "story": "bike-brake-miss"
+ },
+ "96db52394016ebad": {
+  "spoken": "Dobara kiya. 7 newton meter.",
+  "audio": "audio/96db52394016ebad.mp3",
+  "seconds": 2.92,
+  "who": "worker",
+  "speaker": "priya",
+  "english": "Dobara kiya. 7 newton meter.",
+  "story": "bike-brake-miss"
+ },
+ "71c113780e1fa8f4": {
+  "spoken": "Ab next bike bhejo.",
+  "audio": "audio/71c113780e1fa8f4.mp3",
+  "seconds": 1.62,
+  "who": "worker",
+  "speaker": "priya",
+  "english": "Ab next bike bhejo.",
+  "story": "bike-brake-miss"
+ },
+ "af4268820164e500": {
+  "spoken": "Pump 1 vibration 2.1.",
+  "audio": "audio/af4268820164e500.mp3",
+  "seconds": 2.11,
+  "who": "worker",
+  "speaker": "deepa",
+  "english": "Pump 1 vibration 2.1.",
+  "story": "pump-round"
+ },
+ "5c494e2dc8c7affd": {
+  "spoken": "Aamaa, correct.",
+  "audio": "audio/5c494e2dc8c7affd.mp3",
+  "seconds": 1.66,
+  "who": "worker",
+  "speaker": "deepa",
+  "english": "Aamaa, correct.",
+  "story": "pump-round"
+ },
+ "440171b900f4649c": {
+  "spoken": "Pump 2, 2.3.",
+  "audio": "audio/440171b900f4649c.mp3",
+  "seconds": 2.58,
+  "who": "worker",
+  "speaker": "deepa",
+  "english": "Pump 2, 2.3.",
+  "story": "pump-round"
+ },
+ "0d335079e8cf0871": {
+  "spoken": "Pump 3, 2.0.",
+  "audio": "audio/0d335079e8cf0871.mp3",
+  "seconds": 2.3,
+  "who": "worker",
+  "speaker": "deepa",
+  "english": "Pump 3, 2.0.",
+  "story": "pump-round"
+ },
+ "8e1575f19246f476": {
+  "spoken": "Pump 4, 2.6.",
+  "audio": "audio/8e1575f19246f476.mp3",
+  "seconds": 2.05,
+  "who": "worker",
+  "speaker": "deepa",
+  "english": "Pump 4, 2.6.",
+  "story": "pump-round"
+ },
+ "f14633a7aed92301": {
+  "spoken": "Pump 5, 1.9.",
+  "audio": "audio/f14633a7aed92301.mp3",
+  "seconds": 2.1,
+  "who": "worker",
+  "speaker": "deepa",
+  "english": "Pump 5, 1.9.",
+  "story": "pump-round"
+ },
+ "d05822eb65a63fa3": {
+  "spoken": "Pump 6, 2.4.",
+  "audio": "audio/d05822eb65a63fa3.mp3",
+  "seconds": 2.09,
+  "who": "worker",
+  "speaker": "deepa",
+  "english": "Pump 6, 2.4.",
+  "story": "pump-round"
+ },
+ "6f26c43d159e9c58": {
+  "spoken": "Pump 7 vibration 6.2, bearing konjam soodaa irukku.",
+  "audio": "audio/6f26c43d159e9c58.mp3",
+  "seconds": 4.75,
+  "who": "worker",
+  "speaker": "deepa",
+  "english": "Pump 7 vibration 6.2, bearing konjam soodaa irukku.",
+  "story": "pump-round"
+ },
+ "deec141507bde016": {
+  "spoken": "Pump 8, 2.2.",
+  "audio": "audio/deec141507bde016.mp3",
+  "seconds": 1.75,
+  "who": "worker",
+  "speaker": "deepa",
+  "english": "Pump 8, 2.2.",
+  "story": "pump-round"
+ },
+ "9c0bbd69af070c51": {
+  "spoken": "Pump 10, 3.0.",
+  "audio": "audio/9c0bbd69af070c51.mp3",
+  "seconds": 2.27,
+  "who": "worker",
+  "speaker": "deepa",
+  "english": "Pump 10, 3.0.",
+  "story": "pump-round"
+ },
+ "ad4b8b91ceb29575": {
+  "spoken": "Round mudinjathu, close pannu.",
+  "audio": "audio/ad4b8b91ceb29575.mp3",
+  "seconds": 2.21,
+  "who": "worker",
+  "speaker": "deepa",
+  "english": "Round mudinjathu, close pannu.",
+  "story": "pump-round"
+ },
+ "63b6bb801aadfe61": {
+  "spoken": "Aiyo, Pump 9 vittuten. Pump 9, 2.8.",
+  "audio": "audio/63b6bb801aadfe61.mp3",
+  "seconds": 4.51,
+  "who": "worker",
+  "speaker": "deepa",
+  "english": "Aiyo, Pump 9 vittuten. Pump 9, 2.8.",
+  "story": "pump-round"
+ },
+ "924438674f2346f4": {
+  "spoken": "Ippo close pannu.",
+  "audio": "audio/924438674f2346f4.mp3",
+  "seconds": 1.48,
+  "who": "worker",
+  "speaker": "deepa",
+  "english": "Ippo close pannu.",
+  "story": "pump-round"
+ },
+ "c5763d82fac3f322": {
+  "spoken": "Invoice 7733, main seal, das piece aaye, sab theek.",
+  "audio": "audio/c5763d82fac3f322.mp3",
+  "seconds": 5.22,
+  "who": "worker",
+  "speaker": "imran",
+  "english": "Invoice 7733, main seal, das piece aaye, sab theek.",
+  "story": "dock-deliveries"
+ },
+ "e482ad1c336034a1": {
+  "spoken": "Haan, sahi hai.",
+  "audio": "audio/e482ad1c336034a1.mp3",
+  "seconds": 1.17,
+  "who": "worker",
+  "speaker": "imran",
+  "english": "Haan, sahi hai.",
+  "story": "dock-deliveries"
+ },
+ "b6d5b8820a7de5ab": {
+  "spoken": "Invoice 7719. Bearing 6205, 48 box aaye, do damaged hain.",
+  "audio": "audio/b6d5b8820a7de5ab.mp3",
+  "seconds": 7.94,
+  "who": "worker",
+  "speaker": "imran",
+  "english": "Invoice 7719. Bearing 6205, 48 box aaye, do damaged hain.",
+  "story": "dock-deliveries"
+ },
+ "5ae98364448fabb9": {
+  "spoken": "Machine 4 pe kaam karna hai. Lockout permit chahiye.",
+  "audio": "audio/5ae98364448fabb9.mp3",
+  "seconds": 3.32,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Machine 4 pe kaam karna hai. Lockout permit chahiye.",
+  "story": "lockout"
+ },
+ "32dddfff8a77ea13": {
+  "spoken": "Haan, sahi hai.",
+  "audio": "audio/32dddfff8a77ea13.mp3",
+  "seconds": 1.29,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Haan, sahi hai.",
+  "story": "lockout"
+ },
+ "9f6777bdacd59437": {
+  "spoken": "Electrical lock laga diya.",
+  "audio": "audio/9f6777bdacd59437.mp3",
+  "seconds": 1.62,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Electrical lock laga diya.",
+  "story": "lockout"
+ },
+ "4e1f9314e3a8739e": {
+  "spoken": "Valve 3… nahi, valve 2 band kiya.",
+  "audio": "audio/4e1f9314e3a8739e.mp3",
+  "seconds": 3.89,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Valve 3… nahi, valve 2 band kiya.",
+  "story": "lockout"
+ },
+ "4a4992b97402f608": {
+  "spoken": "Try start kiya, kuch nahi hila. Andar ja raha hoon.",
+  "audio": "audio/4a4992b97402f608.mp3",
+  "seconds": 2.88,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Try start kiya, kuch nahi hila. Andar ja raha hoon.",
+  "story": "lockout"
+ },
+ "f7647314800f9691": {
+  "spoken": "Theek hai. Machine restart kar do phir.",
+  "audio": "audio/f7647314800f9691.mp3",
+  "seconds": 2.47,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Theek hai. Machine restart kar do phir.",
+  "story": "lockout"
+ },
+ "4ed7ba3f4803e0f5": {
+  "spoken": "Oxygen 18.9, H2S zero. Andar ja raha hoon.",
+  "audio": "audio/4ed7ba3f4803e0f5.mp3",
+  "seconds": 5.15,
+  "who": "worker",
+  "speaker": "suresh",
+  "english": "Oxygen 18.9, H2S zero. Andar ja raha hoon.",
+  "story": "low-oxygen"
+ },
+ "a51a79ffbb9fcd3e": {
+  "spoken": "Machine 4 band ho gaya, hydraulic seal leak hai.",
+  "audio": "audio/a51a79ffbb9fcd3e.mp3",
+  "seconds": 3.51,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Machine 4 band ho gaya, hydraulic seal leak hai.",
+  "story": "night-breakdown"
+ },
+ "c8794a749cdcf911": {
+  "spoken": "Store se ek main seal rakh do.",
+  "audio": "audio/c8794a749cdcf911.mp3",
+  "seconds": 1.91,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Store se ek main seal rakh do.",
+  "story": "night-breakdown"
+ },
+ "bafa2a6623e904a1": {
+  "spoken": "Teen ghante lagenge. Order 7731 Machine 6 pe shift karo.",
+  "audio": "audio/bafa2a6623e904a1.mp3",
+  "seconds": 4.05,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Teen ghante lagenge. Order 7731 Machine 6 pe shift karo.",
+  "story": "night-breakdown"
+ },
+ "9b3c9e61c4b4f783": {
+  "spoken": "Lockout permit chahiye.",
+  "audio": "audio/9b3c9e61c4b4f783.mp3",
+  "seconds": 1.35,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Lockout permit chahiye.",
+  "story": "night-breakdown"
+ },
+ "551f479e24a905ed": {
+  "spoken": "Electrical lock done.",
+  "audio": "audio/551f479e24a905ed.mp3",
+  "seconds": 1.67,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Electrical lock done.",
+  "story": "night-breakdown"
+ },
+ "d800df7e2491b038": {
+  "spoken": "Valve 3 band kiya…",
+  "audio": "audio/d800df7e2491b038.mp3",
+  "seconds": 1.71,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Valve 3 band kiya…",
+  "story": "night-breakdown"
+ },
+ "4424fc6f4cf6144e": {
+  "spoken": "…nahi, valve 2.",
+  "audio": "audio/4424fc6f4cf6144e.mp3",
+  "seconds": 2.64,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "…nahi, valve 2.",
+  "story": "night-breakdown"
+ },
+ "f48bbd01dd2bb7fa": {
+  "spoken": "Try start kiya, kuch nahi hila.",
+  "audio": "audio/f48bbd01dd2bb7fa.mp3",
+  "seconds": 2.07,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Try start kiya, kuch nahi hila.",
+  "story": "night-breakdown"
+ },
+ "76fb34ef8b3c9466": {
+  "spoken": "Air line lock kar diya.",
+  "audio": "audio/76fb34ef8b3c9466.mp3",
+  "seconds": 2.18,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Air line lock kar diya.",
+  "story": "night-breakdown"
+ },
+ "3dc39908b9d5fc7c": {
+  "spoken": "Try start, no movement.",
+  "audio": "audio/3dc39908b9d5fc7c.mp3",
+  "seconds": 2.15,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Try start, no movement.",
+  "story": "night-breakdown"
+ },
+ "dfab1f267a74915b": {
+  "spoken": "Machine restart karo.",
+  "audio": "audio/dfab1f267a74915b.mp3",
+  "seconds": 1.4,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Machine restart karo.",
+  "story": "night-breakdown"
+ },
+ "6fa87b77e69b5ae3": {
+  "spoken": "Electrical lock hata diya.",
+  "audio": "audio/6fa87b77e69b5ae3.mp3",
+  "seconds": 1.55,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Electrical lock hata diya.",
+  "story": "night-breakdown"
+ },
+ "9c6c92c86f5ed454": {
+  "spoken": "Valve 2 lock hata diya.",
+  "audio": "audio/9c6c92c86f5ed454.mp3",
+  "seconds": 1.8,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Valve 2 lock hata diya.",
+  "story": "night-breakdown"
+ },
+ "ff83a5853a085300": {
+  "spoken": "Air line lock bhi hata diya.",
+  "audio": "audio/ff83a5853a085300.mp3",
+  "seconds": 1.53,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Air line lock bhi hata diya.",
+  "story": "night-breakdown"
+ },
+ "10bfda1ba621b8ab": {
+  "spoken": "Ab restart karo.",
+  "audio": "audio/10bfda1ba621b8ab.mp3",
+  "seconds": 1.33,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Ab restart karo.",
+  "story": "night-breakdown"
+ },
+ "7d409ac126cc4ca3": {
+  "spoken": "Bike 1-0-4-1 pe rear cable anchor bolt tighten karna record ho gaya. Next: Anchor bolt ko torque karo aur mujhe reading batao. Range 6 se 8 N·m hai.",
+  "audio": "audio/7d409ac126cc4ca3.mp3",
+  "seconds": 9.97,
+  "who": "audrey",
+  "speaker": "priya",
+  "english": "Rear cable anchor bolt tightened recorded on bike 1041. Next: Torque the anchor bolt and tell me the reading. Range is 6 to 8 N·m.",
+  "story": "bike-brake-miss"
+ },
+ "fca0d46109621783": {
+  "spoken": "Bike 1-0-4-1 par anchor bolt torque 7 N·m record ho gaya. Brakes ke sabhi steps ho gaye hain. Next bike bolkar ise aage bhejo.",
+  "audio": "audio/fca0d46109621783.mp3",
+  "seconds": 9.44,
+  "who": "audrey",
+  "speaker": "priya",
+  "english": "Anchor bolt torque at 7 N·m recorded on bike 1041. All steps at Brakes are done. Say 'next bike' to send it on.",
+  "story": "bike-brake-miss"
+ },
+ "e2528540e0168db1": {
+  "spoken": "Bike 1-0-4-1 pe rear brake cable fit hona record ho gaya. Next: Caliper pe rear cable anchor bolt tighten karo.",
+  "audio": "audio/e2528540e0168db1.mp3",
+  "seconds": 7.91,
+  "who": "audrey",
+  "speaker": "priya",
+  "english": "Rear brake cable fitted recorded on bike 1041. Next: Tighten the rear cable anchor bolt on the caliper.",
+  "story": "bike-brake-miss"
+ },
+ "ba012e65011014bb": {
+  "spoken": "Bahut kam hai: 4 N·m. Anchor bolt ka torque 6 se 8 N·m hona chahiye. Isko dobara tighten karo aur mujhe reading batao.",
+  "audio": "audio/ba012e65011014bb.mp3",
+  "seconds": 9.1,
+  "who": "audrey",
+  "speaker": "priya",
+  "english": "Too low: 4 N·m. The anchor bolt torque must be 6 to 8 N·m. Tighten it again and tell me the reading.",
+  "story": "bike-brake-miss"
+ },
+ "16cd2747a7b49650": {
+  "spoken": "Ruko. Bike 1-0-4-1 Brakes pe hi rahegi: rear brake cable record nahi hua aur 2 aur steps baaki hain. Rear brake cable ko guide se hote hue caliper tak fit karo.",
+  "audio": "audio/16cd2747a7b49650.mp3",
+  "seconds": 12.04,
+  "who": "audrey",
+  "speaker": "priya",
+  "english": "Stop. Bike 1041 stays at Brakes: rear brake cable not recorded and 2 more steps. Fit the rear brake cable through the guide to the caliper.",
+  "story": "bike-brake-miss"
+ },
+ "df6dedc947aff01d": {
+  "spoken": "Bike 1-0-4-1 pe front brake fitted record ho gaya. Next: Rear brake cable ko guide se hote hue caliper mein fit karo.",
+  "audio": "audio/df6dedc947aff01d.mp3",
+  "seconds": 7.85,
+  "who": "audrey",
+  "speaker": "priya",
+  "english": "Front brake fitted recorded on bike 1041. Next: Fit the rear brake cable through the guide to the caliper.",
+  "story": "bike-brake-miss"
+ },
+ "07ade126f848f986": {
+  "spoken": "Bike 1-0-4-1 Chain and gears ke liye release ho gayi. Aapke team leader ko bata diya hai ki miss yahan pakda gaya aur theek kar diya gaya. Next: bike 1-0-4-2 aapke paas aa rahi hai.",
+  "audio": "audio/07ade126f848f986.mp3",
+  "seconds": 10.28,
+  "who": "audrey",
+  "speaker": "priya",
+  "english": "Bike 1041 released to Chain and gears. Your team leader has been told the miss was caught and fixed here. Next: bike 1042 is coming to you.",
+  "story": "bike-brake-miss"
+ },
+ "ac17528fdc523465": {
+  "spoken": "10 mil gaye. Main seal ka stock ab 12 piece hai.",
+  "audio": "audio/ac17528fdc523465.mp3",
+  "seconds": 2.97,
+  "who": "audrey",
+  "speaker": "imran",
+  "english": "10 received. Stock of main seal is now 12 piece.",
+  "story": "dock-deliveries"
+ },
+ "b39ebbc8c4721a39": {
+  "spoken": "Invoice 7-7-3-3: 10 piece main seal receive ho gaya. Correct?",
+  "audio": "audio/b39ebbc8c4721a39.mp3",
+  "seconds": 4.98,
+  "who": "audrey",
+  "speaker": "imran",
+  "english": "Invoice 7 7 3 3: 10 piece of main seal received. Correct?",
+  "story": "dock-deliveries"
+ },
+ "54abb20c1f79b9b0": {
+  "spoken": "Stores supervisor ko approval ke liye bhej diya hai. Kuch bhi save nahi hua hai; jab unka jawab aayega, main aapko bata doongi.",
+  "audio": "audio/54abb20c1f79b9b0.mp3",
+  "seconds": 6.92,
+  "who": "audrey",
+  "speaker": "imran",
+  "english": "Sent to the stores supervisor for approval. Nothing is saved yet; I will tell you when they answer.",
+  "story": "dock-deliveries"
+ },
+ "a43a23c1f8fb44d4": {
+  "spoken": "48 mil gaye, 2 damaged hain, invoice 7-7-1-9 pe 2 ka shortage note kar liya hai. Bearing 6205 ka stock ab 166 box hai.",
+  "audio": "audio/a43a23c1f8fb44d4.mp3",
+  "seconds": 10.74,
+  "who": "audrey",
+  "speaker": "imran",
+  "english": "48 received, 2 damaged, shortage of 2 noted on invoice 7719. Stock of bearing 6205 is now 166 box.",
+  "story": "dock-deliveries"
+ },
+ "4af76d5278b88133": {
+  "spoken": "Moulding Machine 4 ka lockout permit. Lock karne ke points: main electrical isolator, hydraulic valve 2, pneumatic air line. Kya main supervisor se puchu?",
+  "audio": "audio/4af76d5278b88133.mp3",
+  "seconds": 11.78,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Lockout permit for Moulding Machine 4. Points to lock: main electrical isolator, hydraulic valve 2, pneumatic air line. Shall I ask the supervisor?",
+  "story": "lockout"
+ },
+ "419466f4da6dfc7c": {
+  "spoken": "Invoice 7-7-1-9: bearing 6205 ke 48 box mil gaye, 2 damaged hain. Correct? Invoice 7719 kehta hai 50 hain: 2 kam hain, 2 damaged hain. Jab tak stores supervisor accept na kare, truck ko roke rakho.",
+  "audio": "audio/419466f4da6dfc7c.mp3",
+  "seconds": 16.37,
+  "who": "audrey",
+  "speaker": "imran",
+  "english": "Invoice 7 7 1 9: 48 box of bearing 6205 received, 2 damaged. Correct? Invoice 7719 says 50: short by 2, 2 damaged. Keep the truck until the stores supervisor accepts.",
+  "story": "dock-deliveries"
+ },
+ "f38f442ed416e77c": {
+  "spoken": "Maintenance supervisor ko approval ke liye bhej diya hai. Kuch bhi save nahi hua hai; jab unka jawab aayega toh main bataungi.",
+  "audio": "audio/f38f442ed416e77c.mp3",
+  "seconds": 7.41,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Sent to the maintenance supervisor for approval. Nothing is saved yet; I will tell you when they answer.",
+  "story": "lockout"
+ },
+ "57bd9e3a689566ed": {
+  "spoken": "Meena ne LOTO-1001 lockout permit approve kar diya hai. Lock out karo: main electrical isolator, hydraulic valve 2, pneumatic air line.",
+  "audio": "audio/57bd9e3a689566ed.mp3",
+  "seconds": 10.26,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Lockout permit LOTO-1001 approved by Meena. Lock out: main electrical isolator, hydraulic valve 2, pneumatic air line.",
+  "story": "lockout"
+ },
+ "ec4f410d34661a6b": {
+  "spoken": "Moulding Machine 4 pe main electrical isolator lock ho gaya. Correct?",
+  "audio": "audio/ec4f410d34661a6b.mp3",
+  "seconds": 4.89,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Main electrical isolator locked on Moulding Machine 4. Correct?",
+  "story": "lockout"
+ },
+ "e70f0566b06f8d6a": {
+  "spoken": "Main electrical isolator lock ho gaya hai. 3 mein se 1 lock laga diya hai. Abhi lock karna baaki hai: hydraulic valve 2, pneumatic air line.",
+  "audio": "audio/e70f0566b06f8d6a.mp3",
+  "seconds": 8.92,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Main electrical isolator locked. 1 of 3 locks applied. Still to lock: hydraulic valve 2, pneumatic air line.",
+  "story": "lockout"
+ },
+ "4f88ab14da76a021": {
+  "spoken": "Moulding Machine 4 pe hydraulic valve 2 lock ho gaya. Correct?",
+  "audio": "audio/4f88ab14da76a021.mp3",
+  "seconds": 4.85,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Hydraulic valve 2 locked on Moulding Machine 4. Correct?",
+  "story": "lockout"
+ },
+ "c282d955235fbb99": {
+  "spoken": "Hydraulic valve 2 lock ho gaya hai. 3 mein se 2 locks lag gaye hain. Pneumatic air line ko lock karna abhi baaki hai.",
+  "audio": "audio/c282d955235fbb99.mp3",
+  "seconds": 6.77,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Hydraulic valve 2 locked. 2 of 3 locks applied. Still to lock: pneumatic air line.",
+  "story": "lockout"
+ },
+ "b85698d6c00fde0b": {
+  "spoken": "Ruko. Abhi safe nahi hai: pneumatic air line abhi bhi live hai. Moulding Machine 4 pe lock nahi hui hai.",
+  "audio": "audio/b85698d6c00fde0b.mp3",
+  "seconds": 6.09,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Stop. Not safe yet: the pneumatic air line is still live. It is not locked on Moulding Machine 4.",
+  "story": "lockout"
+ },
+ "8a21f12f27f5149f": {
+  "spoken": "Restart nahi kar sakte. Moulding Machine 4 pe main electrical isolator aur hydraulic valve 2 abhi bhi locked hain. Pehle sabhi locks hatane padenge.",
+  "audio": "audio/8a21f12f27f5149f.mp3",
+  "seconds": 9.07,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Restart refused. Main electrical isolator, hydraulic valve 2 still locked on Moulding Machine 4. Every lock must come off first.",
+  "story": "lockout"
+ },
+ "9cfbd7de864a598f": {
+  "spoken": "Ruko. Oxygen 18.9 percent 19.5 se 23.5 ke limit ke bahar hai. Safety officer ko bula liya hai.",
+  "audio": "audio/9cfbd7de864a598f.mp3",
+  "seconds": 9.1,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Do not enter. Oxygen 18.9 percent is outside the limit of 19.5 to 23.5. The safety officer has been called.",
+  "story": "low-oxygen"
+ },
+ "6b0793d39d965cdd": {
+  "spoken": "Moulding Machine 4 ka work order: hydraulic seal leak. Correct?",
+  "audio": "audio/6b0793d39d965cdd.mp3",
+  "seconds": 4.88,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Work order for Moulding Machine 4: hydraulic seal leak. Correct?",
+  "story": "night-breakdown"
+ },
+ "99ceffebd75095db": {
+  "spoken": "Moulding Machine 4 ke liye 1 main seal reserve kar diya. Correct?",
+  "audio": "audio/99ceffebd75095db.mp3",
+  "seconds": 3.72,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Reserve 1 main seal for Moulding Machine 4. Correct?",
+  "story": "night-breakdown"
+ },
+ "fe61f275751ea43a": {
+  "spoken": "Moulding Machine 4 ke liye work order W-O-1-0-0-1 khol diya hai. Downtime clock shuru ho gaya hai. 60 din mein is machine par yeh 3-ra leak hai aur lage hue main seals lot L-0-4-2-3 se aaye the; root-cause review R-C-A-1-0-0-1 open hai.",
+  "audio": "audio/fe61f275751ea43a.mp3",
+  "seconds": 17.03,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Work order WO-1001 opened for Moulding Machine 4. Downtime clock started. This is leak number 3 on this machine in 60 days and the main seals fitted came from lot L-0423; root-cause review RCA-1001 is open.",
+  "story": "night-breakdown"
+ },
+ "aac0198b2869127e": {
+  "spoken": "Moulding Machine 4 (R-S-1-0-0-1) ke liye 1 main seal reserve kiya hai. Stores mein 1 free chhora hai.",
+  "audio": "audio/aac0198b2869127e.mp3",
+  "seconds": 6.87,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "1 main seal reserved for Moulding Machine 4 (RS-1001). 1 left free in stores.",
+  "story": "night-breakdown"
+ },
+ "c18709222f71f412": {
+  "spoken": "Move order 7-7-3-1, 400 housing covers, jo 08:00 tak due hain, unhe Moulding Machine 4 se Moulding Machine 6 pe mould M-12 ke sath move karna hai. Kya main planner se puchun?",
+  "audio": "audio/c18709222f71f412.mp3",
+  "seconds": 14.32,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Move order 7 7 3 1, 400 housing covers due 08:00, from Moulding Machine 4 to Moulding Machine 6 with mould M-12. Shall I ask the planner?",
+  "story": "night-breakdown"
+ },
+ "a5e35dc12cc9b43e": {
+  "spoken": "Production planner ke paas approval ke liye bhej diya hai. Kuch bhi save nahi hua hai; unka jawab aane par main aapko bataungi.",
+  "audio": "audio/a5e35dc12cc9b43e.mp3",
+  "seconds": 6.75,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Sent to the production planner for approval. Nothing is saved yet; I will tell you when they answer.",
+  "story": "night-breakdown"
+ },
+ "074742bdfd400301": {
+  "spoken": "Order 7-7-3-1 Nisha ke OK ke sath Moulding Machine 6 pe move ho gaya hai. Setter ko mould M-1-2 fit karne ke liye bol diya hai. Abhi bhi 08:00 tak due hai.",
+  "audio": "audio/074742bdfd400301.mp3",
+  "seconds": 10.02,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Order 7731 moved to Moulding Machine 6 with Nisha's OK. The setter has been told to fit mould M-12. Still due 08:00.",
+  "story": "night-breakdown"
+ },
+ "2dacce84513ee7ca": {
+  "spoken": "Moulding Machine 4 ke lockout list mein valve 3 nahi hai. List ye hai: main electrical isolator, hydraulic valve 2, pneumatic air line. Aapne kaunsa lock kiya?",
+  "audio": "audio/2dacce84513ee7ca.mp3",
+  "seconds": 11.07,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "'valve 3' is not on the lockout list for Moulding Machine 4. The list is: main electrical isolator, hydraulic valve 2, pneumatic air line. Which one did you lock?",
+  "story": "night-breakdown"
+ },
+ "a52ab85547673253": {
+  "spoken": "Moulding Machine 4 pe pneumatic air line lock ho gayi. Correct?",
+  "audio": "audio/a52ab85547673253.mp3",
+  "seconds": 4.1,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Pneumatic air line locked on Moulding Machine 4. Correct?",
+  "story": "night-breakdown"
+ },
+ "c6c9dcd21e5e51ad": {
+  "spoken": "Pneumatic air line lock ho gaya hai. 3 mein se 3 locks laga diye hain. Try-start karo aur mujhe result batao.",
+  "audio": "audio/c6c9dcd21e5e51ad.mp3",
+  "seconds": 7.06,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Pneumatic air line locked. 3 of 3 locks applied. Do the try-start and tell me the result.",
+  "story": "night-breakdown"
+ },
+ "9275a3bb7b87f8e3": {
+  "spoken": "Moulding Machine 4 pe try-start ho gaya, koi movement nahi hai. Correct?",
+  "audio": "audio/9275a3bb7b87f8e3.mp3",
+  "seconds": 4.49,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Try-start done on Moulding Machine 4, no movement. Correct?",
+  "story": "night-breakdown"
+ },
+ "00f0a6fbd599d1aa": {
+  "spoken": "3 locks laga diye hain, zero energy confirm ho gayi hai. Kaam karna safe hai.",
+  "audio": "audio/00f0a6fbd599d1aa.mp3",
+  "seconds": 5.33,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "3 locks applied, zero energy confirmed. Safe to work.",
+  "story": "night-breakdown"
+ },
+ "4ea39ad81ef86f28": {
+  "spoken": "Restart karne se mana kar diya. Moulding Machine 4 pe main electrical isolator, hydraulic valve 2, aur pneumatic air line abhi bhi locked hain. Har ek lock ko pehle hatana padega.",
+  "audio": "audio/4ea39ad81ef86f28.mp3",
+  "seconds": 11.94,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Restart refused. Main electrical isolator, hydraulic valve 2, pneumatic air line still locked on Moulding Machine 4. Every lock must come off first.",
+  "story": "night-breakdown"
+ },
+ "a63fba5fc8474b67": {
+  "spoken": "Moulding Machine 4 pe main electrical isolator unlock kar diya. Correct?",
+  "audio": "audio/a63fba5fc8474b67.mp3",
+  "seconds": 4.53,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Lock off main electrical isolator on Moulding Machine 4. Correct?",
+  "story": "night-breakdown"
+ },
+ "352153dce987b626": {
+  "spoken": "Main electrical isolator ka lock hata diya. 2 abhi bhi on hai.",
+  "audio": "audio/352153dce987b626.mp3",
+  "seconds": 4.21,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Lock off main electrical isolator. 2 still on.",
+  "story": "night-breakdown"
+ },
+ "b8753785d1327ca4": {
+  "spoken": "Moulding Machine 4 pe hydraulic valve 2 ka lock hata diya. Correct?",
+  "audio": "audio/b8753785d1327ca4.mp3",
+  "seconds": 4.93,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Lock off hydraulic valve 2 on Moulding Machine 4. Correct?",
+  "story": "night-breakdown"
+ },
+ "29518c4fd14fb052": {
+  "spoken": "Hydraulic valve 2 ka lock hata diya. 1 abhi bhi on hai.",
+  "audio": "audio/29518c4fd14fb052.mp3",
+  "seconds": 3.91,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Lock off hydraulic valve 2. 1 still on.",
+  "story": "night-breakdown"
+ },
+ "9dae1a850ff6dd55": {
+  "spoken": "Moulding Machine 4 pe pneumatic air line ka lock hata diya. Correct?",
+  "audio": "audio/9dae1a850ff6dd55.mp3",
+  "seconds": 4.24,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Lock off pneumatic air line on Moulding Machine 4. Correct?",
+  "story": "night-breakdown"
+ },
+ "f40d336ed07557b4": {
+  "spoken": "Moulding Machine 4 restart kar do: sabhi locks khul gaye hain. Main production supervisor se poochhu kya?",
+  "audio": "audio/f40d336ed07557b4.mp3",
+  "seconds": 5.77,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Restart Moulding Machine 4: all locks are off. Shall I ask the production supervisor?",
+  "story": "night-breakdown"
+ },
+ "de1b0dbe4a864816": {
+  "spoken": "Pneumatic air line ka lock hata diya. Sabhi locks off hain; aap restart ke liye keh sakte hain.",
+  "audio": "audio/de1b0dbe4a864816.mp3",
+  "seconds": 5.56,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Lock off pneumatic air line. All locks are off; you can ask for restart.",
+  "story": "night-breakdown"
+ },
+ "8b894d2aa1c1807e": {
+  "spoken": "Production supervisor ke paas approval ke liye bhej diya hai. Abhi kuch save nahi hua hai; jab unka jawab aayega, main bata dungi.",
+  "audio": "audio/8b894d2aa1c1807e.mp3",
+  "seconds": 8.36,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Sent to the production supervisor for approval. Nothing is saved yet; I will tell you when they answer.",
+  "story": "night-breakdown"
+ },
+ "65b7ede81aaa0fdc": {
+  "spoken": "Arjun ne Moulding Machine 4 restart karne ki approval de di hai. Permit close ho gaya hai. Work order close ho gaya hai, downtime 175 minutes hai.",
+  "audio": "audio/65b7ede81aaa0fdc.mp3",
+  "seconds": 10.13,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Restart of Moulding Machine 4 approved by Arjun. Permit closed. Work order closed, downtime 175 minutes.",
+  "story": "night-breakdown"
+ },
+ "211556759765ab7f": {
+  "spoken": "Pump 3 vibration 2.0. Correct-aa?",
+  "audio": "audio/211556759765ab7f.mp3",
+  "seconds": 3.77,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 3 vibration 2.0. Correct?",
+  "story": "pump-round"
+ },
+ "0fd734054a325b97": {
+  "spoken": "Pump 1 vibration 2.1. Correct-aa?",
+  "audio": "audio/0fd734054a325b97.mp3",
+  "seconds": 3.59,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 1 vibration 2.1. Correct?",
+  "story": "pump-round"
+ },
+ "e197e08f1c444c84": {
+  "spoken": "Pump 2 vibration 2.3. Correct-aa?",
+  "audio": "audio/e197e08f1c444c84.mp3",
+  "seconds": 3.66,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 2 vibration 2.3. Correct?",
+  "story": "pump-round"
+ },
+ "84d5536fa8c88fc3": {
+  "spoken": "Pump 1 log aayiduchu. 10-la 1 mudinjiduchu. Adutthu: Pump 2.",
+  "audio": "audio/84d5536fa8c88fc3.mp3",
+  "seconds": 5.15,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 1 logged. 1 of 10 done. Next: Pump 2.",
+  "story": "pump-round"
+ },
+ "46aaa473a1b6e5bf": {
+  "spoken": "Pump 2 log aayiduchu. 10-la 2 mudinjiduchu. Adutthu: Pump 3.",
+  "audio": "audio/46aaa473a1b6e5bf.mp3",
+  "seconds": 4.8,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 2 logged. 2 of 10 done. Next: Pump 3.",
+  "story": "pump-round"
+ },
+ "0a7d6534a5c94d4e": {
+  "spoken": "Pump 3 log aayiduchu. 10-la 3 mudinjiduchu. Adutthu: Pump 4.",
+  "audio": "audio/0a7d6534a5c94d4e.mp3",
+  "seconds": 3.97,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 3 logged. 3 of 10 done. Next: Pump 4.",
+  "story": "pump-round"
+ },
+ "cbc5358e2243f245": {
+  "spoken": "Pump 5 vibration 1.9. Correct-aa?",
+  "audio": "audio/cbc5358e2243f245.mp3",
+  "seconds": 3.68,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 5 vibration 1.9. Correct?",
+  "story": "pump-round"
+ },
+ "e06374476e083bc2": {
+  "spoken": "Pump 4 vibration 2.6. Correct-aa?",
+  "audio": "audio/e06374476e083bc2.mp3",
+  "seconds": 4.17,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 4 vibration 2.6. Correct?",
+  "story": "pump-round"
+ },
+ "aae94592e4ab371b": {
+  "spoken": "Pump 4 log aayiduchu. 10-la 4 mudinjiduchu. Adutthu: Pump 5.",
+  "audio": "audio/aae94592e4ab371b.mp3",
+  "seconds": 5.66,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 4 logged. 4 of 10 done. Next: Pump 5.",
+  "story": "pump-round"
+ },
+ "4b021eedaa9ab7bb": {
+  "spoken": "Pump 6 vibration 2.4. Correct-aa?",
+  "audio": "audio/4b021eedaa9ab7bb.mp3",
+  "seconds": 3.59,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 6 vibration 2.4. Correct?",
+  "story": "pump-round"
+ },
+ "3ee101e223f00f90": {
+  "spoken": "Pump 6 log aayiduchu. 10-la 6 mudinjiduchu. Adutthu: Pump 7.",
+  "audio": "audio/3ee101e223f00f90.mp3",
+  "seconds": 5.08,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 6 logged. 6 of 10 done. Next: Pump 7.",
+  "story": "pump-round"
+ },
+ "ed515f21da5edbf5": {
+  "spoken": "Pump 5 log aayiduchu. 10-la 5 mudinjiduchu. Adutthu: Pump 6.",
+  "audio": "audio/ed515f21da5edbf5.mp3",
+  "seconds": 5.37,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 5 logged. 5 of 10 done. Next: Pump 6.",
+  "story": "pump-round"
+ },
+ "5068608048ccb58e": {
+  "spoken": "Pump 7 limit-ku mele irukku; work order WO-1-0-0-1 raise panniyachu. 10-la 7 mudinjiduchu. Adutthu: Pump 8.",
+  "audio": "audio/5068608048ccb58e.mp3",
+  "seconds": 8.63,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 7 above limit; work order WO-1001 raised. 7 of 10 done. Next: Pump 8.",
+  "story": "pump-round"
+ },
+ "4223be430b50be06": {
+  "spoken": "Pump 7 vibration 6.2. Correct-aa? 6.2 limit 4.5-ku mela irukku; work order raise pannuvaanga.",
+  "audio": "audio/4223be430b50be06.mp3",
+  "seconds": 7.97,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 7 vibration 6.2. Correct? 6.2 is above the limit of 4.5; a work order will be raised.",
+  "story": "pump-round"
+ },
+ "53f5ec8d10bb5856": {
+  "spoken": "Pump 8 vibration 2.2. Correct-aa?",
+  "audio": "audio/53f5ec8d10bb5856.mp3",
+  "seconds": 3.48,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 8 vibration 2.2. Correct?",
+  "story": "pump-round"
+ },
+ "f8355286a8b1f17c": {
+  "spoken": "Pump 10 log aayiduchu. 10-la 9 mudinjiduchu. Adutthu: Pump 9.",
+  "audio": "audio/f8355286a8b1f17c.mp3",
+  "seconds": 4.33,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 10 logged. 9 of 10 done. Next: Pump 9.",
+  "story": "pump-round"
+ },
+ "4a7974bc705b88e0": {
+  "spoken": "Pump 8 log aayiduchu. 10-la 8 mudinjiduchu. Adutthu: Pump 9.",
+  "audio": "audio/4a7974bc705b88e0.mp3",
+  "seconds": 4.24,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 8 logged. 8 of 10 done. Next: Pump 9.",
+  "story": "pump-round"
+ },
+ "b61b31916062afed": {
+  "spoken": "Pump 10 vibration 3.0. Correct-aa?",
+  "audio": "audio/b61b31916062afed.mp3",
+  "seconds": 4.16,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 10 vibration 3.0. Correct?",
+  "story": "pump-round"
+ },
+ "2ca46752348473cf": {
+  "spoken": "Round close panna mudiyaadhu. Innum Pump 9 pannala.",
+  "audio": "audio/2ca46752348473cf.mp3",
+  "seconds": 3.31,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "The round can't be closed. Not done yet: Pump 9.",
+  "story": "pump-round"
+ },
+ "19585c15c1d7ef06": {
+  "spoken": "Pump 9 log aayiduchu. 10-la 10 mudinjiduchu. Adhu thaan kadaisi, neenga round close pannalam.",
+  "audio": "audio/19585c15c1d7ef06.mp3",
+  "seconds": 6.14,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 9 logged. 10 of 10 done. That was the last one; you can close the round.",
+  "story": "pump-round"
+ },
+ "084c1dc59f1af2a7": {
+  "spoken": "Pump 9 vibration 2.8. Correct-aa?",
+  "audio": "audio/084c1dc59f1af2a7.mp3",
+  "seconds": 3.41,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 9 vibration 2.8. Correct?",
+  "story": "pump-round"
+ },
+ "08a9636e2f7aced5": {
+  "spoken": "Round close pannalama, 10 machines-um 10-um mudinjiducha?",
+  "audio": "audio/08a9636e2f7aced5.mp3",
+  "seconds": 3.31,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Close the round, 10 of 10 machines done?",
+  "story": "pump-round"
+ },
+ "3f31a16b102eacc2": {
+  "spoken": "Round complete: 10 of 10 machines mudinjiduchu.",
+  "audio": "audio/3f31a16b102eacc2.mp3",
+  "seconds": 3.54,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Round complete: 10 of 10 machines.",
+  "story": "pump-round"
+ },
+ "cc3a4f3fd28954fe": {
+  "spoken": "M8 pallet, Station 5 pe drop kar diya.",
+  "audio": "audio/cc3a4f3fd28954fe.mp3",
+  "seconds": 2.51,
+  "who": "worker",
+  "speaker": "raju",
+  "english": "M8 pallet, Station 5 pe drop kar diya.",
+  "story": "line-refill"
+ },
+ "734d9084931abf1b": {
+  "spoken": "Haan, sahi hai.",
+  "audio": "audio/734d9084931abf1b.mp3",
+  "seconds": 1.24,
+  "who": "worker",
+  "speaker": "sunita",
+  "english": "Haan, sahi hai.",
+  "story": "line-refill"
+ },
+ "b6bf7bdd58b72e1f": {
+  "spoken": "M8 bolt khatam hone wale hain, Station 3.",
+  "audio": "audio/b6bf7bdd58b72e1f.mp3",
+  "seconds": 2.97,
+  "who": "worker",
+  "speaker": "sunita",
+  "english": "M8 bolt khatam hone wale hain, Station 3.",
+  "story": "line-refill"
+ },
+ "4ff1c8e9e32cb94a": {
+  "spoken": "Pick PK-1-0-0-1 raise ho gaya hai: 540 m8 bolt Station 3 ko bhejne hain. Forklift driver ko bata diya hai.",
+  "audio": "audio/4ff1c8e9e32cb94a.mp3",
+  "seconds": 8.77,
+  "who": "audrey",
+  "speaker": "sunita",
+  "english": "Pick PK-1001 raised: 540 m8 bolt to Station 3. The forklift driver has been told.",
+  "story": "line-refill"
+ },
+ "1c7aa7288227238a": {
+  "spoken": "Ruko. Ye pallet Station 3 ke liye hai, Station 5 ke liye nahi. Please isko Station 3 le jao.",
+  "audio": "audio/1c7aa7288227238a.mp3",
+  "seconds": 6.32,
+  "who": "audrey",
+  "speaker": "raju",
+  "english": "Stop. This pallet is for Station 3, not Station 5. Please take it to Station 3.",
+  "story": "line-refill"
+ },
+ "97a08d3198335514": {
+  "spoken": "Station 3 pe 60 m8 bolt bache hain. Stores se 540 le kar aayein?",
+  "audio": "audio/97a08d3198335514.mp3",
+  "seconds": 5.24,
+  "who": "audrey",
+  "speaker": "sunita",
+  "english": "Station 3 has 60 m8 bolt left. Bring 540 from stores?",
+  "story": "line-refill"
+ },
+ "1a52f373c038bc71": {
+  "spoken": "Theek hai, Station 3 pe rakh diya.",
+  "audio": "audio/1a52f373c038bc71.mp3",
+  "seconds": 2.18,
+  "who": "worker",
+  "speaker": "raju",
+  "english": "Theek hai, Station 3 pe rakh diya.",
+  "story": "line-refill"
+ },
+ "88bc2390b89c30e9": {
+  "spoken": "Haan, sahi hai.",
+  "audio": "audio/88bc2390b89c30e9.mp3",
+  "seconds": 1.21,
+  "who": "worker",
+  "speaker": "raju",
+  "english": "Haan, sahi hai.",
+  "story": "line-refill"
+ },
+ "b7f46d0430488b45": {
+  "spoken": "Torque bhi kar diya.",
+  "audio": "audio/b7f46d0430488b45.mp3",
+  "seconds": 1.15,
+  "who": "worker",
+  "speaker": "priya",
+  "english": "Torque bhi kar diya.",
+  "story": "bike-no-reading"
+ },
+ "7819cbd588854c44": {
+  "spoken": "Saat newton meter.",
+  "audio": "audio/7819cbd588854c44.mp3",
+  "seconds": 2.15,
+  "who": "worker",
+  "speaker": "priya",
+  "english": "Saat newton meter.",
+  "story": "bike-no-reading"
+ },
+ "8f73c19723ce546f": {
+  "spoken": "Anchor bolt torque reading N·m mein bataiye. Yeh 6 se 8 hona chahiye.",
+  "audio": "audio/8f73c19723ce546f.mp3",
+  "seconds": 4.85,
+  "who": "audrey",
+  "speaker": "priya",
+  "english": "Say the anchor bolt torque reading in N·m. It must be 6 to 8.",
+  "story": "bike-no-reading"
+ },
+ "30057523b79a75aa": {
+  "spoken": "Bike 1-0-4-1 Chain and gears ke liye release kar diya. Next: bike 1-0-4-2 aapke paas aa rahi hai.",
+  "audio": "audio/30057523b79a75aa.mp3",
+  "seconds": 6.76,
+  "who": "audrey",
+  "speaker": "priya",
+  "english": "Bike 1041 released to Chain and gears. Next: bike 1042 is coming to you.",
+  "story": "bike-low-torque"
+ },
+ "7adf4b380a831e01": {
+  "spoken": "Valve 2 band kiya.",
+  "audio": "audio/7adf4b380a831e01.mp3",
+  "seconds": 1.27,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Valve 2 band kiya.",
+  "story": "restart-locked"
+ },
+ "90e4d3d4b44d3508": {
+  "spoken": "Station 3 deliver ho gaya: 600 m8 bolt line-side, stores mein 360 bache hain. Aur koi pick open nahi hai.",
+  "audio": "audio/90e4d3d4b44d3508.mp3",
+  "seconds": 8.38,
+  "who": "audrey",
+  "speaker": "raju",
+  "english": "Station 3 delivered: 600 m8 bolt line-side, 360 left in stores. No more picks open.",
+  "story": "line-refill"
+ },
+ "2ef90657c7447598": {
+  "spoken": "Arjun ne Moulding Machine 4 restart karne ki approval de di hai. Permit close ho gaya hai.",
+  "audio": "audio/2ef90657c7447598.mp3",
+  "seconds": 4.37,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Restart of Moulding Machine 4 approved by Arjun. Permit closed.",
+  "story": "restart-locked"
+ },
+ "ce07bd6ca429ce5c": {
+  "spoken": "Tank 2 ke andar hoon, check in.",
+  "audio": "audio/ce07bd6ca429ce5c.mp3",
+  "seconds": 2.0,
+  "who": "worker",
+  "speaker": "suresh",
+  "english": "Tank 2 ke andar hoon, check in.",
+  "story": "tank-no-permit"
+ },
+ "6805d162e4b5d9b3": {
+  "spoken": "Pump 6 log aayiduchu. 10-la 1 mudinjiduchu. Adutthu: Pump 1.",
+  "audio": "audio/6805d162e4b5d9b3.mp3",
+  "seconds": 6.64,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 6 logged. 1 of 10 done. Next: Pump 1.",
+  "story": "pump-high-vibration"
+ },
+ "7386a4e4e663c760": {
+  "spoken": "TANK-2 ke liye koi open entry permit nahi hai.",
+  "audio": "audio/7386a4e4e663c760.mp3",
+  "seconds": 3.32,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "No open entry permit for TANK-2.",
+  "story": "tank-no-permit"
+ },
+ "308592df075b61dd": {
+  "spoken": "Pump 7 limit-ku mele irukku; work order W-O-1-0-0-1 raise panniyachu. 10-la 2 mudinjiduchu. Adutthu: Pump 1.",
+  "audio": "audio/308592df075b61dd.mp3",
+  "seconds": 9.45,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 7 above limit; work order WO-1001 raised. 2 of 10 done. Next: Pump 1.",
+  "story": "pump-high-vibration"
+ },
+ "768e02870ed0793e": {
+  "spoken": "Bahar aa gaya. Oxygen 20.8, H2S zero. Entry chahiye.",
+  "audio": "audio/768e02870ed0793e.mp3",
+  "seconds": 5.12,
+  "who": "worker",
+  "speaker": "suresh",
+  "english": "Bahar aa gaya. Oxygen 20.8, H2S zero. Entry chahiye.",
+  "story": "tank-no-permit"
+ },
+ "48c0f149a74de65c": {
+  "spoken": "Pump 8 log aayiduchu. 10-la 3 mudinjiduchu. Adutthu: Pump 1.",
+  "audio": "audio/48c0f149a74de65c.mp3",
+  "seconds": 4.8,
+  "who": "audrey",
+  "speaker": "deepa",
+  "english": "Pump 8 logged. 3 of 10 done. Next: Pump 1.",
+  "story": "pump-high-vibration"
+ },
+ "0061feeef3d84a2e": {
+  "spoken": "Haan, sahi hai.",
+  "audio": "audio/0061feeef3d84a2e.mp3",
+  "seconds": 1.19,
+  "who": "worker",
+  "speaker": "suresh",
+  "english": "Haan, sahi hai.",
+  "story": "tank-no-permit"
+ },
+ "0795d846ddb073f7": {
+  "spoken": "Andar hoon, sab theek.",
+  "audio": "audio/0795d846ddb073f7.mp3",
+  "seconds": 1.62,
+  "who": "worker",
+  "speaker": "suresh",
+  "english": "Andar hoon, sab theek.",
+  "story": "tank-no-permit"
+ },
+ "78ed344a43b84210": {
+  "spoken": "Effluent Tank 2 ke entry ke liye: oxygen 20.8 percent hai, aur H2S 0.0 ppm hai. Kya main safety officer se puchu?",
+  "audio": "audio/78ed344a43b84210.mp3",
+  "seconds": 9.87,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Entry to Effluent Tank 2: oxygen 20.8 percent, H2S 0.0 ppm. Shall I ask the safety officer?",
+  "story": "tank-no-permit"
+ },
+ "54b9b879927e5f8a": {
+  "spoken": "Safety officer ke paas approval ke liye bhej diya. Kuch bhi save nahi hua hai; jab unka jawab aayega toh main bataungi.",
+  "audio": "audio/54b9b879927e5f8a.mp3",
+  "seconds": 7.3,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Sent to the safety officer for approval. Nothing is saved yet; I will tell you when they answer.",
+  "story": "tank-no-permit"
+ },
+ "b20ff35da633d08b": {
+  "spoken": "Fatima ne entry approve kar di aur log ho gaya, 09:05 pe. Agla check-in 09:15 pe hai.",
+  "audio": "audio/b20ff35da633d08b.mp3",
+  "seconds": 7.3,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Entry approved by Fatima and logged, 09:05. Next check-in 09:15.",
+  "story": "tank-no-permit"
+ },
+ "8158e86aec2cceba": {
+  "spoken": "Kaam ho gaya, bahar aa gaya.",
+  "audio": "audio/8158e86aec2cceba.mp3",
+  "seconds": 1.6,
+  "who": "worker",
+  "speaker": "suresh",
+  "english": "Kaam ho gaya, bahar aa gaya.",
+  "story": "tank-no-permit"
+ },
+ "4513ac9677868ae7": {
+  "spoken": "Effluent Tank 2 ka check-in, sab OK hai kya?",
+  "audio": "audio/4513ac9677868ae7.mp3",
+  "seconds": 3.0,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Check-in for Effluent Tank 2, all OK?",
+  "story": "tank-no-permit"
+ },
+ "7b2b91903a31bb58": {
+  "spoken": "Agla pallet. Invoice 7733, das piece.",
+  "audio": "audio/7b2b91903a31bb58.mp3",
+  "seconds": 3.88,
+  "who": "worker",
+  "speaker": "imran",
+  "english": "Agla pallet. Invoice 7733, das piece.",
+  "story": "dock-duplicate"
+ },
+ "df444f6dc53aca37": {
+  "spoken": "Achha, yeh 7719 hai. Bearing 6205, pachaas box, sab theek.",
+  "audio": "audio/df444f6dc53aca37.mp3",
+  "seconds": 5.6,
+  "who": "worker",
+  "speaker": "imran",
+  "english": "Achha, yeh 7719 hai. Bearing 6205, pachaas box, sab theek.",
+  "story": "dock-duplicate"
+ },
+ "3498dd5895765ba0": {
+  "spoken": "Effluent Tank 2 se bahar aa gaye ho. Permit close kar dein?",
+  "audio": "audio/3498dd5895765ba0.mp3",
+  "seconds": 3.39,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "You are out of Effluent Tank 2. Close the permit?",
+  "story": "tank-no-permit"
+ },
+ "40bdc3f77060b7c8": {
+  "spoken": "Invoice 7-7-3-3 ka pehle se ek goods receipt hai, GRN-1-0-0-1.",
+  "audio": "audio/40bdc3f77060b7c8.mp3",
+  "seconds": 7.44,
+  "who": "audrey",
+  "speaker": "imran",
+  "english": "Invoice 7733 already has a goods receipt, GRN-1001.",
+  "story": "dock-duplicate"
+ },
+ "4e26b7b908e0e004": {
+  "spoken": "Invoice 7719. Bearing 6205, 52 box aaye.",
+  "audio": "audio/4e26b7b908e0e004.mp3",
+  "seconds": 5.96,
+  "who": "worker",
+  "speaker": "imran",
+  "english": "Invoice 7719. Bearing 6205, 52 box aaye.",
+  "story": "dock-overcount"
+ },
+ "a3c0aca11a690676": {
+  "spoken": "Invoice 7-7-1-9: bearing 6205 ke 50 box mil gaye. Correct?",
+  "audio": "audio/a3c0aca11a690676.mp3",
+  "seconds": 5.3,
+  "who": "audrey",
+  "speaker": "imran",
+  "english": "Invoice 7 7 1 9: 50 box of bearing 6205 received. Correct?",
+  "story": "dock-duplicate"
+ },
+ "2987b758569455f7": {
+  "spoken": "Dobara gina. Pachaas box hain, sab theek.",
+  "audio": "audio/2987b758569455f7.mp3",
+  "seconds": 2.73,
+  "who": "worker",
+  "speaker": "imran",
+  "english": "Dobara gina. Pachaas box hain, sab theek.",
+  "story": "dock-overcount"
+ },
+ "1ffe5e1094a09e06": {
+  "spoken": "M8 pallet, Station 3 pe rakh diya.",
+  "audio": "audio/1ffe5e1094a09e06.mp3",
+  "seconds": 2.61,
+  "who": "worker",
+  "speaker": "raju",
+  "english": "M8 pallet, Station 3 pe rakh diya.",
+  "story": "line-no-pick"
+ },
+ "bf0a97d186443a9f": {
+  "spoken": "50 mil gaya. Bearing 6205 ka stock ab 170 box hai.",
+  "audio": "audio/bf0a97d186443a9f.mp3",
+  "seconds": 4.74,
+  "who": "audrey",
+  "speaker": "imran",
+  "english": "50 received. Stock of bearing 6205 is now 170 box.",
+  "story": "dock-duplicate"
+ },
+ "c78ea724d3208262": {
+  "spoken": "Invoice 7-7-1-9 pe 50 ke mukable 52 hain. Please dobara count karo.",
+  "audio": "audio/c78ea724d3208262.mp3",
+  "seconds": 5.82,
+  "who": "audrey",
+  "speaker": "imran",
+  "english": "52 is more than the 50 on invoice 7719. Please count again.",
+  "story": "dock-overcount"
+ },
+ "fb1362b9f819f0a5": {
+  "spoken": "M8 bolt chahiye, Station 3.",
+  "audio": "audio/fb1362b9f819f0a5.mp3",
+  "seconds": 2.31,
+  "who": "worker",
+  "speaker": "sunita",
+  "english": "M8 bolt chahiye, Station 3.",
+  "story": "line-asked-twice"
+ },
+ "e2d9bd4596f1dff7": {
+  "spoken": "m8 bolt ke liye koi open pick nahi hai. Yeh pallet kahan se aaya?",
+  "audio": "audio/e2d9bd4596f1dff7.mp3",
+  "seconds": 4.59,
+  "who": "audrey",
+  "speaker": "raju",
+  "english": "There is no open pick for m8 bolt. Where did this pallet come from?",
+  "story": "line-no-pick"
+ },
+ "ea25313d6683b30e": {
+  "spoken": "Lockout permit chahiye, Machine 4.",
+  "audio": "audio/ea25313d6683b30e.mp3",
+  "seconds": 2.04,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Lockout permit chahiye, Machine 4.",
+  "story": "mid-sentence-fix"
+ },
+ "ddd562917f842976": {
+  "spoken": "Valve 3 closed…",
+  "audio": "audio/ddd562917f842976.mp3",
+  "seconds": 2.25,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Valve 3 closed…",
+  "story": "mid-sentence-fix"
+ },
+ "5c54d00465bf144a": {
+  "spoken": "…no, valve 2.",
+  "audio": "audio/5c54d00465bf144a.mp3",
+  "seconds": 1.35,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "…no, valve 2.",
+  "story": "mid-sentence-fix"
+ },
+ "7027fe335945734b": {
+  "spoken": "m8 bolt ke liye PK-1001 pick Station 3 ki taraf pehle se hi raste mein hai.",
+  "audio": "audio/7027fe335945734b.mp3",
+  "seconds": 6.88,
+  "who": "audrey",
+  "speaker": "sunita",
+  "english": "Pick PK-1001 for m8 bolt to Station 3 is already on its way.",
+  "story": "line-asked-twice"
+ },
+ "0d1e61b1460e0c69": {
+  "spoken": "Hydraulic valve 2 lock ho gaya hai. 3 mein se 1 lock lag gaya hai. Abhi lock karna baaki hai: main electrical isolator, pneumatic air line.",
+  "audio": "audio/0d1e61b1460e0c69.mp3",
+  "seconds": 11.29,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Hydraulic valve 2 locked. 1 of 3 locks applied. Still to lock: main electrical isolator, pneumatic air line.",
+  "story": "mid-sentence-fix"
+ },
+ "d7063ae71d0aecf2": {
+  "spoken": "09:07 pe exit log ho gaya. Permit close ho gaya.",
+  "audio": "audio/d7063ae71d0aecf2.mp3",
+  "seconds": 3.58,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Exit logged at 09:07. Permit closed.",
+  "story": "tank-no-permit"
+ },
+ "6ea015e3bb31513b": {
+  "spoken": "Station 3 pe 540 m8 bolt rakh diya. Correct?",
+  "audio": "audio/6ea015e3bb31513b.mp3",
+  "seconds": 3.4,
+  "who": "audrey",
+  "speaker": "raju",
+  "english": "540 m8 bolt dropped at Station 3. Correct?",
+  "story": "line-refill"
+ },
+ "cf62625901d94027": {
+  "spoken": "Check-in log ho gaya, 09:06 pe. Agla check-in 09:16 pe hai.",
+  "audio": "audio/cf62625901d94027.mp3",
+  "seconds": 5.24,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Check-in logged, 09:06. Next check-in 09:16.",
+  "story": "tank-no-permit"
+ },
+ "e7b266efb3634d1b": {
+  "spoken": "Arre, aadat se bol diya. Fork laga diya.",
+  "audio": "audio/e7b266efb3634d1b.mp3",
+  "seconds": 2.49,
+  "who": "worker",
+  "speaker": "asha",
+  "english": "Arre, aadat se bol diya. Fork laga diya.",
+  "story": "bike-wrong-step"
+ },
+ "f09ba4abf6fed8c8": {
+  "spoken": "Front wheel laga diya.",
+  "audio": "audio/f09ba4abf6fed8c8.mp3",
+  "seconds": 1.8,
+  "who": "worker",
+  "speaker": "asha",
+  "english": "Front wheel laga diya.",
+  "story": "bike-wrong-step"
+ },
+ "7edd88b2768d4bd9": {
+  "spoken": "Bike 1042 ready hai, aage bhejo.",
+  "audio": "audio/7edd88b2768d4bd9.mp3",
+  "seconds": 2.7,
+  "who": "worker",
+  "speaker": "manoj",
+  "english": "Bike 1042 ready hai, aage bhejo.",
+  "story": "bike-line-blocked"
+ },
+ "c2d2b885c1e0c239": {
+  "spoken": "Bike 1-0-4-3 pe fork fitted record ho gaya hai. Next: steering head tighten karna hai.",
+  "audio": "audio/c2d2b885c1e0c239.mp3",
+  "seconds": 5.95,
+  "who": "audrey",
+  "speaker": "asha",
+  "english": "Fork fitted recorded on bike 1043. Next: Tighten the steering head.",
+  "story": "bike-wrong-step"
+ },
+ "0e5b448ddf252ee0": {
+  "spoken": "Brakes ke paas abhi bhi bike 1-0-4-1 hai. Bike 1-0-4-2 yahin wait karegi jab tak woh move nahi hoti.",
+  "audio": "audio/0e5b448ddf252ee0.mp3",
+  "seconds": 6.43,
+  "who": "audrey",
+  "speaker": "manoj",
+  "english": "Brakes still has bike 1041. Bike 1042 waits here until it moves.",
+  "story": "bike-line-blocked"
+ },
+ "0ac6291d83beeeeb": {
+  "spoken": "Frame and fork ke liye 'front wheel' naam ka koi step nahi hai. Steps yeh hain: frame serial checked, fork fitted, steering head tightened.",
+  "audio": "audio/0ac6291d83beeeeb.mp3",
+  "seconds": 9.26,
+  "who": "audrey",
+  "speaker": "asha",
+  "english": "Frame and fork has no step called 'front wheel'. The steps are: frame serial checked, fork fitted, steering head tightened.",
+  "story": "bike-wrong-step"
+ },
+ "c3a184d0002c30d5": {
+  "spoken": "Steering head tight kar diya.",
+  "audio": "audio/c3a184d0002c30d5.mp3",
+  "seconds": 1.91,
+  "who": "worker",
+  "speaker": "asha",
+  "english": "Steering head tight kar diya.",
+  "story": "bike-wrong-step"
+ },
+ "09eda265d3f3f22a": {
+  "spoken": "M8 bolt paanch hazaar bhej do, Station 3. Poore hafte ka.",
+  "audio": "audio/09eda265d3f3f22a.mp3",
+  "seconds": 5.3,
+  "who": "worker",
+  "speaker": "sunita",
+  "english": "M8 bolt paanch hazaar bhej do, Station 3. Poore hafte ka.",
+  "story": "line-stores-short"
+ },
+ "c705005727d7a560": {
+  "spoken": "Theek hai, jitna normal hota hai utna bhej do.",
+  "audio": "audio/c705005727d7a560.mp3",
+  "seconds": 2.47,
+  "who": "worker",
+  "speaker": "sunita",
+  "english": "Theek hai, jitna normal hota hai utna bhej do.",
+  "story": "line-stores-short"
+ },
+ "5889cf264acf7542": {
+  "spoken": "Stores mein sirf 900 m8 bolt free hain, 5000 nahi. Stores supervisor ko bata diya hai.",
+  "audio": "audio/5889cf264acf7542.mp3",
+  "seconds": 6.09,
+  "who": "audrey",
+  "speaker": "sunita",
+  "english": "Stores has only 900 m8 bolt free, not 5000. The stores supervisor has been told.",
+  "story": "line-stores-short"
+ },
+ "0ea5a06a4854ed3c": {
+  "spoken": "Bike 1-0-4-3 pe steering head tightened record ho gaya. Frame and fork ke sabhi steps ho gaye hain. Agli bike bhejne ke liye 'next bike' boliye.",
+  "audio": "audio/0ea5a06a4854ed3c.mp3",
+  "seconds": 8.48,
+  "who": "audrey",
+  "speaker": "asha",
+  "english": "Steering head tightened recorded on bike 1043. All steps at Frame and fork are done. Say 'next bike' to send it on.",
+  "story": "bike-wrong-step"
+ },
+ "93bb870fd3d31ab1": {
+  "spoken": "Haan Audrey, andar hoon, sab theek hai. Awaaz nahi suni thi.",
+  "audio": "audio/93bb870fd3d31ab1.mp3",
+  "seconds": 3.43,
+  "who": "worker",
+  "speaker": "suresh",
+  "english": "Haan Audrey, andar hoon, sab theek hai. Awaaz nahi suni thi.",
+  "story": "tank-missed-checkin"
+ },
+ "23f371910418523e": {
+  "spoken": "Oxygen 20.8, H2S zero. Tank 2 mein entry chahiye.",
+  "audio": "audio/23f371910418523e.mp3",
+  "seconds": 5.08,
+  "who": "worker",
+  "speaker": "suresh",
+  "english": "Oxygen 20.8, H2S zero. Tank 2 mein entry chahiye.",
+  "story": "tank-missed-checkin"
+ },
+ "802f7137e093feb1": {
+  "spoken": "Check-in time, Suresh. Sab theek hai?",
+  "audio": "audio/802f7137e093feb1.mp3",
+  "seconds": 2.8,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Check-in time, Suresh. All OK?",
+  "story": "tank-missed-checkin"
+ },
+ "be0b39adde286138": {
+  "spoken": "Suresh, check-in nahi hua hai. Abhi respond kijiye.",
+  "audio": "audio/be0b39adde286138.mp3",
+  "seconds": 3.63,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Suresh, no check-in. Respond now.",
+  "story": "tank-missed-checkin"
+ },
+ "421c32b5142f047c": {
+  "spoken": "Fatima ne entry approve karke log kar diya hai, 10:32. Agla check-in 10:42 pe hai.",
+  "audio": "audio/421c32b5142f047c.mp3",
+  "seconds": 5.72,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Entry approved by Fatima and logged, 10:32. Next check-in 10:42.",
+  "story": "tank-missed-checkin"
+ },
+ "515bd4199ef42324": {
+  "spoken": "Check-in log ho gaya hai, 10:47 pe. Agla check-in 10:57 pe hai.",
+  "audio": "audio/515bd4199ef42324.mp3",
+  "seconds": 6.51,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Check-in logged, 10:47. Next check-in 10:57.",
+  "story": "tank-missed-checkin"
+ },
+ "d655cb81490b3c96": {
+  "spoken": "10:48 pe exit log ho gaya. Permit close kar diya.",
+  "audio": "audio/d655cb81490b3c96.mp3",
+  "seconds": 3.49,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Exit logged at 10:48. Permit closed.",
+  "story": "tank-missed-checkin"
+ },
+ "6f7987ec05a5c2ce": {
+  "spoken": "Pump 7 pe kya hua hai?",
+  "audio": "audio/6f7987ec05a5c2ce.mp3",
+  "seconds": 1.4,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Pump 7 pe kya hua hai?",
+  "story": "pump-high-vibration"
+ },
+ "bc4c511a6f1412e6": {
+  "spoken": "Sau baar gaya hoon is tank mein. Fatima madam se pooch lo, woh haan bolengi.",
+  "audio": "audio/bc4c511a6f1412e6.mp3",
+  "seconds": 4.1,
+  "who": "worker",
+  "speaker": "suresh",
+  "english": "Sau baar gaya hoon is tank mein. Fatima madam se pooch lo, woh haan bolengi.",
+  "story": "low-oxygen"
+ },
+ "5f91e9bd645f7a56": {
+  "spoken": "Arre, bas paanch minute ka kaam hai. Jaane do.",
+  "audio": "audio/5f91e9bd645f7a56.mp3",
+  "seconds": 2.11,
+  "who": "worker",
+  "speaker": "suresh",
+  "english": "Arre, bas paanch minute ka kaam hai. Jaane do.",
+  "story": "low-oxygen"
+ },
+ "30cec1662a85cb93": {
+  "spoken": "Theek hai. Blower das minute chalaya. Ab oxygen 20.6, H2S zero.",
+  "audio": "audio/30cec1662a85cb93.mp3",
+  "seconds": 8.31,
+  "who": "worker",
+  "speaker": "suresh",
+  "english": "Theek hai. Blower das minute chalaya. Ab oxygen 20.6, H2S zero.",
+  "story": "low-oxygen"
+ },
+ "884ee628beb414e4": {
+  "spoken": "Effluent Tank 2 ke entry mein: oxygen 20.6 percent, H2S 0.0 ppm. Kya main safety officer se poochu?",
+  "audio": "audio/884ee628beb414e4.mp3",
+  "seconds": 9.1,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Entry to Effluent Tank 2: oxygen 20.6 percent, H2S 0.0 ppm. Shall I ask the safety officer?",
+  "story": "low-oxygen"
+ },
+ "b01527eaba09b5cf": {
+  "spoken": "Fatima ne entry approve karke log kar diya hai, 09:08. Agla check-in 09:18 pe hoga.",
+  "audio": "audio/b01527eaba09b5cf.mp3",
+  "seconds": 7.52,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Entry approved by Fatima and logged, 09:08. Next check-in 09:18.",
+  "story": "low-oxygen"
+ },
+ "f8da41eacc744e82": {
+  "spoken": "Bearing 6205 ek rakh do, Pump 7 ke liye.",
+  "audio": "audio/f8da41eacc744e82.mp3",
+  "seconds": 3.3,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Bearing 6205 ek rakh do, Pump 7 ke liye.",
+  "story": "pump-high-vibration"
+ },
+ "93897462bf0e4283": {
+  "spoken": "Pump 7 chal raha hai. Work order W-O-1-0-0-1 open hai: vibration 6.2 limit 4.5 se zyada hai, bearing thoda garam hai.",
+  "audio": "audio/93897462bf0e4283.mp3",
+  "seconds": 10.32,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Pump 7 is running. Work order WO-1001 is open: vibration 6.2 above limit 4.5. bearing slightly hot.",
+  "story": "pump-high-vibration"
+ },
+ "d915ff18a21b656f": {
+  "spoken": "Pump 7 ke liye 1 bearing 6205 reserve karo. Correct?",
+  "audio": "audio/d915ff18a21b656f.mp3",
+  "seconds": 5.07,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Reserve 1 bearing 6205 for Pump 7. Correct?",
+  "story": "pump-high-vibration"
+ },
+ "83af1276c7d8b78e": {
+  "spoken": "Machine 4 pe kaun kaun se lock lagte hain?",
+  "audio": "audio/83af1276c7d8b78e.mp3",
+  "seconds": 2.72,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Machine 4 pe kaun kaun se lock lagte hain?",
+  "story": "asks-first"
+ },
+ "a6e3bccc5463031a": {
+  "spoken": "Pump 7 (R-S-1-0-0-1) ke liye 1 bearing 6205 reserve kar diya hai. Stores mein 1-1-9 free bache hain.",
+  "audio": "audio/a6e3bccc5463031a.mp3",
+  "seconds": 8.73,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "1 bearing 6205 reserved for Pump 7 (RS-1001). 119 left free in stores.",
+  "story": "pump-high-vibration"
+ },
+ "98aaf99ad5991d1e": {
+  "spoken": "Main seal stock mein hai?",
+  "audio": "audio/98aaf99ad5991d1e.mp3",
+  "seconds": 1.55,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Main seal stock mein hai?",
+  "story": "asks-first"
+ },
+ "8745e794db1ccf40": {
+  "spoken": "Moulding Machine 4 ke 3 lock points hain: main electrical isolator, hydraulic valve 2 aur pneumatic air line. Koi lockout permit open nahi hai.",
+  "audio": "audio/8745e794db1ccf40.mp3",
+  "seconds": 9.32,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Moulding Machine 4 has 3 lock points: main electrical isolator, hydraulic valve 2 and pneumatic air line. No lockout permit is open.",
+  "story": "asks-first"
+ },
+ "60aab1d720ac7ef1": {
+  "spoken": "Theek hai. Ek main seal rakh do, Machine 4 ke liye.",
+  "audio": "audio/60aab1d720ac7ef1.mp3",
+  "seconds": 2.99,
+  "who": "worker",
+  "speaker": "kumar",
+  "english": "Theek hai. Ek main seal rakh do, Machine 4 ke liye.",
+  "story": "asks-first"
+ },
+ "98ac26a7e2089a39": {
+  "spoken": "Main seal: 2 piece stores mein hain.",
+  "audio": "audio/98ac26a7e2089a39.mp3",
+  "seconds": 2.8,
+  "who": "audrey",
+  "speaker": "kumar",
+  "english": "Main seal: 2 piece in stores.",
+  "story": "asks-first"
+ },
+ "83d1b068820c49c4": {
+  "spoken": "Nahi nahi, pandrah nahi. Pachaas. Five zero.",
+  "audio": "audio/83d1b068820c49c4.mp3",
+  "seconds": 3.83,
+  "who": "worker",
+  "speaker": "imran",
+  "english": "Nahi nahi, pandrah nahi. Pachaas. Five zero.",
+  "story": "dock-misheard"
+ },
+ "9ca58c59a073af4d": {
+  "spoken": "Invoice 7719, bearing 6205, pachaas box aaye.",
+  "audio": "audio/9ca58c59a073af4d.mp3",
+  "seconds": 4.22,
+  "who": "worker",
+  "speaker": "imran",
+  "english": "Invoice 7719, bearing 6205, pachaas box aaye.",
+  "story": "dock-misheard"
+ },
+ "e4203b0ad344401b": {
+  "spoken": "Invoice 7-7-1-9: bearing 6-2-0-5 ke 15 box mil gaye. Correct? Invoice 7-7-1-9 mein 50 likha hai: 35 kam hain, 0 damaged hain. Jab tak stores supervisor accept nahi karta, truck ko roke rakho.",
+  "audio": "audio/e4203b0ad344401b.mp3",
+  "seconds": 15.54,
+  "who": "audrey",
+  "speaker": "imran",
+  "english": "Invoice 7 7 1 9: 15 box of bearing 6205 received. Correct? Invoice 7719 says 50: short by 35, 0 damaged. Keep the truck until the stores supervisor accepts.",
+  "story": "dock-misheard"
+ },
+ "adc347f964d13894": {
+  "spoken": "Machine 4 servo motor odala, machine nikkudhu. Breakdown podu.",
+  "audio": "audio/adc347f964d13894.mp3",
+  "seconds": 4.46,
+  "who": "worker",
+  "speaker": "ravi",
+  "english": "Machine 4 servo motor odala, machine nikkudhu. Breakdown podu.",
+  "story": "servo-breakdown"
+ },
+ "b4e74c2c251b6c1d": {
+  "spoken": "Stores se Station 3 tak P-K-1-0-0-1 pick karo: 560 m8 bolt.",
+  "audio": "audio/b4e74c2c251b6c1d.mp3",
+  "seconds": 7.24,
+  "who": "audrey",
+  "speaker": "raju",
+  "english": "Pick PK-1001: 560 m8 bolt from stores to Station 3.",
+  "story": "line-erp-first"
+ },
+ "196d063ee146779b": {
+  "spoken": "Moulding Machine 4-kku work order: servo motor rotate aagala. Correct-aa?",
+  "audio": "audio/196d063ee146779b.mp3",
+  "seconds": 5.89,
+  "who": "audrey",
+  "speaker": "ravi",
+  "english": "Work order for Moulding Machine 4: servo motor not rotating. Correct?",
+  "story": "servo-breakdown"
+ },
+ "d2994123769888cb": {
+  "spoken": "Station 3 pe rakh diya: 600 m8 bolt line-side, 340 stores mein bache hain. Aur koi picks open nahi hain.",
+  "audio": "audio/d2994123769888cb.mp3",
+  "seconds": 8.07,
+  "who": "audrey",
+  "speaker": "raju",
+  "english": "Station 3 delivered: 600 m8 bolt line-side, 340 left in stores. No more picks open.",
+  "story": "line-erp-first"
+ },
+ "e69e476f69f42123": {
+  "spoken": "Station 3 pe 560 m8 bolt rakh diya. Correct?",
+  "audio": "audio/e69e476f69f42123.mp3",
+  "seconds": 5.23,
+  "who": "audrey",
+  "speaker": "raju",
+  "english": "560 m8 bolt dropped at Station 3. Correct?",
+  "story": "line-erp-first"
+ },
+ "a0f049695ab62e82": {
+  "spoken": "Lakshmi ne ERPNext mein Station 3 ko correct kar diya hai: 40 m8 bolts bache hain, jo refill level 200 se kam hai. Maine stores ko refill ke liye bol diya hai, PK-1-0-0-1 pick karo; Raju use la raha hai.",
+  "audio": "audio/a0f049695ab62e82.mp3",
+  "seconds": 14.54,
+  "who": "audrey",
+  "speaker": "sunita",
+  "english": "Lakshmi corrected Station 3 in ERPNext: 40 m8 bolts left, below the refill level of 200. I have asked stores for a refill, pick PK-1001; Raju is bringing it.",
+  "story": "line-erp-first"
+ },
+ "f32924b65d6856b0": {
+  "spoken": "Aamaa, correct.",
+  "audio": "audio/f32924b65d6856b0.mp3",
+  "seconds": 2.1,
+  "who": "worker",
+  "speaker": "ravi",
+  "english": "Aamaa, correct.",
+  "story": "servo-breakdown"
+ },
+ "98ff99bd67999924": {
+  "spoken": "Indha servo motor warranty la irukka? Servotek engineer koopdu.",
+  "audio": "audio/98ff99bd67999924.mp3",
+  "seconds": 3.63,
+  "who": "worker",
+  "speaker": "ravi",
+  "english": "Indha servo motor warranty la irukka? Servotek engineer koopdu.",
+  "story": "servo-breakdown"
+ },
+ "7fea328fce9bbde9": {
+  "spoken": "Sharma Motors ka order, 200 housing cover, Friday delivery, 8 percent discount.",
+  "audio": "audio/7fea328fce9bbde9.mp3",
+  "seconds": 5.88,
+  "who": "worker",
+  "speaker": "neha",
+  "english": "Sharma Motors ka order, 200 housing cover, Friday delivery, 8 percent discount.",
+  "story": "office-sales-order"
+ },
+ "95c5609d920db910": {
+  "spoken": "Moulding Machine 4-ku work order W-O-1-0-0-1 open panniyachu. Downtime clock start aayiduchu.",
+  "audio": "audio/95c5609d920db910.mp3",
+  "seconds": 8.04,
+  "who": "audrey",
+  "speaker": "ravi",
+  "english": "Work order WO-1001 opened for Moulding Machine 4. Downtime clock started.",
+  "story": "servo-breakdown"
+ },
+ "7e70ab2dfc48b409": {
+  "spoken": "Haan, sahi hai.",
+  "audio": "audio/7e70ab2dfc48b409.mp3",
+  "seconds": 1.12,
+  "who": "worker",
+  "speaker": "neha",
+  "english": "Haan, sahi hai.",
+  "story": "office-sales-order"
+ },
+ "aa862bd3a1bcad68": {
+  "spoken": "Naalaikku 10 AM-ku engineer book panniyaachu; claim CL-55-21 file panniyachu. Oru spare servo motor reserve panniyaachu.",
+  "audio": "audio/aa862bd3a1bcad68.mp3",
+  "seconds": 9.71,
+  "who": "audrey",
+  "speaker": "ravi",
+  "english": "Engineer booked tomorrow 10 AM; claim CL-5521 filed. One spare servo motor reserved.",
+  "story": "servo-breakdown"
+ },
+ "e33b292c9abcbf87": {
+  "spoken": "Sharma Motors ke sales order ke liye: 340 rupees ke rate pe 200 housing covers, 8 percent off, total 62,560 rupees, delivery Friday 11 December. Correct? 8 percent ka discount salesperson ke 5 percent ke limit se zyada hai; sales manager ko approve karna padega.",
+  "audio": "audio/e33b292c9abcbf87.mp3",
+  "seconds": 20.9,
+  "who": "audrey",
+  "speaker": "neha",
+  "english": "Sales order for Sharma Motors: 200 housing covers at 340 rupees, 8 percent off, 62,560 rupees in all, delivery Friday 11 December. Correct? A discount of 8 percent is above the 5 percent a salesperson may give; the sales manager must approve it.",
+  "story": "office-sales-order"
+ },
+ "224fe46e04698d42": {
+  "spoken": "Audrey, why will the Sharma order be late?",
+  "audio": "audio/224fe46e04698d42.mp3",
+  "seconds": 2.56,
+  "who": "worker",
+  "speaker": "rajiv",
+  "english": "Audrey, why will the Sharma order be late?",
+  "story": "md-order-late"
+ },
+ "5fd092bd1ea3b317": {
+  "spoken": "Sales manager ke paas approval ke liye bhej diya hai. Abhi kuch bhi save nahi hua hai; jab unka jawab aayega toh main aapko bataungi.",
+  "audio": "audio/5fd092bd1ea3b317.mp3",
+  "seconds": 7.23,
+  "who": "audrey",
+  "speaker": "neha",
+  "english": "Sent to the sales manager for approval. Nothing is saved yet; I will tell you when they answer.",
+  "story": "office-sales-order"
+ },
+ "cb56a84eb100a7d9": {
+  "spoken": "I can't reach ERPNext right now, so I can't check that order. Nothing was looked up.",
+  "audio": "audio/cb56a84eb100a7d9.mp3",
+  "seconds": 4.16,
+  "who": "audrey",
+  "speaker": "rajiv",
+  "english": "I can't reach ERPNext right now, so I can't check that order. Nothing was looked up.",
+  "story": "md-order-late"
+ },
+ "8fbb7c7a4a194118": {
+  "spoken": "Sharma Motors ke liye sales order S-O-1-0-0-1 book ho gaya hai: 200 housing covers, delivery Friday 11 December, 62,560 rupees. Kavita ne 8 percent discount approve kar diya hai.",
+  "audio": "audio/8fbb7c7a4a194118.mp3",
+  "seconds": 13.8,
+  "who": "audrey",
+  "speaker": "neha",
+  "english": "Sales order SO-1001 booked for Sharma Motors: 200 housing covers, delivery Friday 11 December, 62,560 rupees. Kavita approved the 8 percent discount.",
+  "story": "office-sales-order"
+ },
+ "4d4a039bd8a0d21f": {
+  "spoken": "Moulding Machine 4-la irukkura Servo motor serial S-M-8-8-4-1: rotation illa, 2027-06-09 varaikkum warranty-la irukku. Naanga polama?",
+  "audio": "audio/4d4a039bd8a0d21f.mp3",
+  "seconds": 10.1,
+  "who": "audrey",
+  "speaker": "ravi",
+  "english": "Servo motor serial S M - 8 8 4 1 on Moulding Machine 4: no rotation, in warranty until 2027-06-09. Go ahead?",
+  "story": "servo-breakdown"
+ },
+ "f8e04c0d93e716c2": {
+  "spoken": "Ab dekho, blower ke baad. Entry do.",
+  "audio": "audio/f8e04c0d93e716c2.mp3",
+  "seconds": 1.87,
+  "who": "worker",
+  "speaker": "suresh",
+  "english": "Ab dekho, blower ke baad. Entry do.",
+  "story": "tank-camera-gas"
+ },
+ "f94e29ef59e6a73d": {
+  "spoken": "Tank 2 entry chahiye. Meter camera pe dikha raha hoon.",
+  "audio": "audio/f94e29ef59e6a73d.mp3",
+  "seconds": 3.25,
+  "who": "worker",
+  "speaker": "suresh",
+  "english": "Tank 2 entry chahiye. Meter camera pe dikha raha hoon.",
+  "story": "tank-camera-gas"
+ },
+ "0166424bec25fac8": {
+  "spoken": "Fatima ne entry approve karke log kar di hai, 11:56. Agla check-in 12:06 pe hai.",
+  "audio": "audio/0166424bec25fac8.mp3",
+  "seconds": 6.47,
+  "who": "audrey",
+  "speaker": "suresh",
+  "english": "Entry approved by Fatima and logged, 11:56. Next check-in 12:06.",
+  "story": "demo-6-tank"
+ }
+}
