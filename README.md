@@ -47,9 +47,6 @@ Audrey turns spoken words into **governed transactions**. A worker with both han
 | 🔊 **The factory speaks back** | *(nothing — Audrey speaks first)* | Read-backs, proactive alerts and missed check-ins, to the right person, in their language |
 | 📊 **Leaders ask the factory** | *"Why did the order slip?"* | An answer from live ERPNext, every fact linked to its source, nothing written |
 
-> [!NOTE]
-> Everything runs on a **simulated plant** by default (mock MES, CMMS, ERP and EHS), and can write to a **real ERPNext** beside it. Audrey **never writes to PLCs or machine controls** — a line stop is a request, and people act.
-
 ## How it stays safe
 
 Gemini decides *what to do*. Deterministic code decides *whether it is allowed*. The model never writes to a plant system directly.
